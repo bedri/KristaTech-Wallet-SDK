@@ -1,0 +1,167 @@
+import type { GlossaryLanguage, ScriptType } from '../types.js';
+import { sanitizeGlossaryLanguage } from './languages.js';
+
+export const SIMPLE_SCRIPT_LABELS: Readonly<
+  Record<ScriptType, Readonly<Record<GlossaryLanguage, string>>>
+> = Object.freeze({
+  pubkeyhash: Object.freeze({
+    tr: 'Standart Bakiye',
+    en: 'Standard Balance',
+    de: 'Standardguthaben',
+    es: 'Saldo Estándar',
+    fr: 'Solde Standard',
+    it: 'Saldo Standard',
+    nl: 'Standaardsaldo',
+    pt: 'Saldo Padrão',
+    pl: 'Standardowe Saldo',
+    ru: 'Стандартный баланс',
+    zh: '标准余额',
+    ja: '通常残高',
+    ko: '일반 잔액',
+    sv: 'Standardsaldo',
+    no: 'Standardsaldo',
+    da: 'Standardsaldo',
+    hr: 'Standardni saldo'
+  }),
+  scripthash: Object.freeze({
+    tr: 'Çoklu İmza / Betik',
+    en: 'Script / Multisig',
+    de: 'Skript / Multisig',
+    es: 'Script / Multifirma',
+    fr: 'Script / Multisig',
+    it: 'Script / Multisig',
+    nl: 'Script / Multisig',
+    pt: 'Script / Multiassinatura',
+    pl: 'Skrypt / Multisig',
+    ru: 'Скрипт / Мультиподпись',
+    zh: '脚本 / 多重签名',
+    ja: 'スクリプト / マルチシグ',
+    ko: '스크립트 / 다중서명',
+    sv: 'Skript / Multisig',
+    no: 'Skript / Multisig',
+    da: 'Script / Multisig',
+    hr: 'Skripta / Višestruki potpis'
+  }),
+  witness_v1_taproot: Object.freeze({
+    tr: 'Taproot / Akıllı Kontrat',
+    en: 'Taproot / Smart Contract',
+    de: 'Taproot / Smart Contract',
+    es: 'Taproot / Contrato Inteligente',
+    fr: 'Taproot / Contrat Intelligent',
+    it: 'Taproot / Smart Contract',
+    nl: 'Taproot / Smart Contract',
+    pt: 'Taproot / Contrato Inteligente',
+    pl: 'Taproot / Inteligentny Kontrakt',
+    ru: 'Taproot / Смарт-контракт',
+    zh: 'Taproot / 智能合约',
+    ja: 'Taproot / スマートコントラクト',
+    ko: 'Taproot / 스마트 컨트랙트',
+    sv: 'Taproot / Smart Kontrakt',
+    no: 'Taproot / Smart Kontrakt',
+    da: 'Taproot / Smart Kontrakt',
+    hr: 'Taproot / Pametni ugovor'
+  }),
+  cltv_timelock: Object.freeze({
+    tr: 'Vadeli Kilit (PoL)',
+    en: 'Time-Locked (PoL)',
+    de: 'Zeitsperre (PoL)',
+    es: 'Bloqueo Temporal (PoL)',
+    fr: 'Verrouillage Temporel (PoL)',
+    it: 'Blocco Temporale (PoL)',
+    nl: 'Tijdsslot (PoL)',
+    pt: 'Bloqueio Temporal (PoL)',
+    pl: 'Blokada Czasowa (PoL)',
+    ru: 'Временная блокировка (PoL)',
+    zh: '定期锁定 (PoL)',
+    ja: '期間ロック (PoL)',
+    ko: '기간 잠금 (PoL)',
+    sv: 'Tidslåst (PoL)',
+    no: 'Tidslåst (PoL)',
+    da: 'Tidslåst (PoL)',
+    hr: 'Vremensko zaključavanje (PoL)'
+  }),
+  adam_coinlock: Object.freeze({
+    tr: '24 Saatlik Doğrulayıcı Kilidi',
+    en: '24h Validator Lock (Coin-Lock)',
+    de: '24h-Validator-Sperre (Coin-Lock)',
+    es: 'Bloqueo de Validador 24h (Coin-Lock)',
+    fr: 'Verrouillage Validateur 24h (Coin-Lock)',
+    it: 'Blocco Validatore 24h (Coin-Lock)',
+    nl: '24u Validatorslot (Coin-Lock)',
+    pt: 'Bloqueio de Validador 24h (Coin-Lock)',
+    pl: '24h Blokada Walidatora (Coin-Lock)',
+    ru: '24ч блокировка валидатора (Coin-Lock)',
+    zh: '24小时验证者锁仓 (Coin-Lock)',
+    ja: '24時間バリデーターロック (Coin-Lock)',
+    ko: '24시간 검증자 잠금 (Coin-Lock)',
+    sv: '24h Validatorlås (Coin-Lock)',
+    no: '24t Validatorlås (Coin-Lock)',
+    da: '24t Validatorlås (Coin-Lock)',
+    hr: '24h zaključavanje validatora (Coin-Lock)'
+  }),
+  adam_powlock: Object.freeze({
+    tr: 'Madencilik Giriş Kilidi',
+    en: 'Mining Entry Lock (PoW-Lock)',
+    de: 'Mining-Eintrittssperre (PoW-Lock)',
+    es: 'Bloqueo de Entrada a Minería (PoW-Lock)',
+    fr: 'Verrouillage d’Entrée Minage (PoW-Lock)',
+    it: 'Blocco Ingresso Mining (PoW-Lock)',
+    nl: 'Mining-toegangsslot (PoW-Lock)',
+    pt: 'Bloqueio de Entrada de Mineração (PoW-Lock)',
+    pl: 'Blokada Wejścia Kopania (PoW-Lock)',
+    ru: 'Входная блокировка майнинга (PoW-Lock)',
+    zh: '挖矿准入锁仓 (PoW-Lock)',
+    ja: 'マイニング参加ロック (PoW-Lock)',
+    ko: '채굴 참여 잠금 (PoW-Lock)',
+    sv: 'Mining-inträdeslås (PoW-Lock)',
+    no: 'Utvinnings-inngangslås (PoW-Lock)',
+    da: 'Mining-adgangslås (PoW-Lock)',
+    hr: 'Ulazno zaključavanje rudarenja (PoW-Lock)'
+  }),
+  nulldata: Object.freeze({
+    tr: 'Veri Notu (OP_RETURN)',
+    en: 'Data Note (OP_RETURN)',
+    de: 'Datennotiz (OP_RETURN)',
+    es: 'Nota de Datos (OP_RETURN)',
+    fr: 'Note de Données (OP_RETURN)',
+    it: 'Nota Dati (OP_RETURN)',
+    nl: 'Gegevensnotitie (OP_RETURN)',
+    pt: 'Nota de Dados (OP_RETURN)',
+    pl: 'Notatka Danych (OP_RETURN)',
+    ru: 'Заметка данных (OP_RETURN)',
+    zh: '数据备注 (OP_RETURN)',
+    ja: 'データメモ (OP_RETURN)',
+    ko: '데이터 메모 (OP_RETURN)',
+    sv: 'Datanotis (OP_RETURN)',
+    no: 'Datanotat (OP_RETURN)',
+    da: 'Datanote (OP_RETURN)',
+    hr: 'Podatkovna bilješka (OP_RETURN)'
+  }),
+  nonstandard: Object.freeze({
+    tr: 'Özel / Bilinmeyen Çıktı',
+    en: 'Custom / Nonstandard Output',
+    de: 'Benutzerdefinierter / Nichtstandard-Ausgang',
+    es: 'Salida Personalizada / No Estándar',
+    fr: 'Sortie Personnalisée / Non Standard',
+    it: 'Output Personalizzato / Non Standard',
+    nl: 'Aangepaste / Niet-standaarduitvoer',
+    pt: 'Saída Personalizada / Não Padrão',
+    pl: 'Wyjście Niestandardowe / Nieznane',
+    ru: 'Нестандартный / особый выход',
+    zh: '自定义 / 非标准输出',
+    ja: 'カスタム / 非標準出力',
+    ko: '사용자 지정 / 비표준 출력',
+    sv: 'Anpassad / Icke-standardutdata',
+    no: 'Tilpasset / Ikke-standard utdata',
+    da: 'Brugerdefineret / Ikke-standard output',
+    hr: 'Prilagođeni / Nestandardni izlaz'
+  })
+});
+
+export function getSimpleScriptLabel(type: ScriptType, lang: string = 'tr'): string {
+  const safeLang = sanitizeGlossaryLanguage(lang, 'tr');
+  const map = Object.hasOwn(SIMPLE_SCRIPT_LABELS, type)
+    ? SIMPLE_SCRIPT_LABELS[type]
+    : SIMPLE_SCRIPT_LABELS.nonstandard;
+  return map[safeLang];
+}

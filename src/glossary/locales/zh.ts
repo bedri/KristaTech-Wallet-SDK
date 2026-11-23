@@ -1,0 +1,112 @@
+import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
+
+export const LOCALE_ZH: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
+  coin_lock: Object.freeze({
+    plainTitle: '24小时锁仓验证者席位',
+    oneLiner: '在自己钱包中锁定 250 KRISTA 持续 24 小时（2,880 个区块），即可竞争专属委员会验证席位。',
+    detail: '您的币始终留在个人私钥控制下；链上时间锁（CLTV）会在达到目标区块高度前禁止花费，到期后自动解锁。',
+    example: '锁定 250 KRISTA 参与 Coin-Lock 席位竞争，与已解出的委员会成员平分 40% 席位奖励。'
+  }),
+  pow_lock: Object.freeze({
+    plainTitle: '低门槛抵押挖矿入口',
+    oneLiner: '锁定 10 KRISTA 并解出一道轻量 CPU 谜题，即可进入开放 PoW 验证者通道。',
+    detail: '旨在无需主节点高额本金即可防止女巫垃圾攻击。您的 10 KRISTA 仍由个人私钥保管，2,880 个区块后自动解锁。',
+    example: '凭 10 KRISTA 注册即可参与开放 PoW 席位竞争，按席位平均获得奖励。'
+  }),
+  zerocoin_pow: Object.freeze({
+    plainTitle: '零余额新手起步挖矿（0 KRISTA）',
+    oneLiner: '无需持有 KRISTA，仅靠 CPU 算力即可注册约 2 小时（240 个区块）的新手体验席位。',
+    detail: '保留永久开放的零门槛入口，让新用户不依赖交易所或水龙头也能直接从协议获得第一笔 KRISTA。',
+    example: '从 0 KRISTA 起步累积出块收益后，即可升级至 10 KRISTA PoW-Lock 席位。'
+  }),
+  pol: Object.freeze({
+    plainTitle: '定期锁仓质押倍增器（最高 3x）',
+    oneLiner: '将币锁定至未来指定区块高度，最高可将您的 PoS 质押权重提升至 3 倍。',
+    detail: '锁仓期间资产完全自托管且可持续进行活期质押；锁定期越长（最高 50,000 区块），权重系数从 1x 升至 3x。',
+    example: '将 1,000 KRISTA 锁定 50,000 个区块（约 17 天），可获得等同于 3,000 KRISTA 的质押权重。'
+  }),
+  pob: Object.freeze({
+    plainTitle: '永久销毁权重倍增器（最高 6x）',
+    oneLiner: '向不可花费的销毁地址永久销毁 KRISTA，可为您带来随时间线性衰减、最高 6 倍的质押权重加成。',
+    detail: '销毁后的币永久退出流通。个人加成在 500,000 个区块（约 173 天）内线性衰减，并受公平上限保护以防分拆作弊。',
+    example: '适合长期专注质押者的高级选项；日常转账用户完全不需要销毁任何代币。'
+  }),
+  pom: Object.freeze({
+    plainTitle: '主节点在线忠诚奖励（1.25x）',
+    oneLiner: '持续稳定运行的 4,200 KRISTA 主节点可在 PoS 中获得最高 +25% 的额外权重加成。',
+    detail: '依据公平性规则从早期的 2x 调整为 1.25x，既鼓励主节点高可用，又不挤压 PoL（3x）或普通质押者空间。',
+    example: '连续稳定在线 100,000 个区块的主节点可在 MN 收益之外享有 1.25x 质押权重。'
+  }),
+  llmq: Object.freeze({
+    plainTitle: '主节点签名委员会（区块终局性）',
+    oneLiner: '由轮值主节点小组通过聚合 BLS 签名为每个区块共同背书，锁定不可逆的区块终局性。',
+    detail: '随全网活跃主节点数量动态扩展为 5 至 15 名成员（3/5 至 8/15 BFT 多数），共同分享净区块奖励的 10%。',
+    example: '一旦区块获得 LLMQ 群体签名，攻击者便无法暗中进行双花或分叉重组。'
+  }),
+  adam: Object.freeze({
+    plainTitle: '11+1 协作式区块生产系统',
+    oneLiner: '不再赢者通吃，而是每块随机选出 11 名验证者与 1 名协调者共同出块。',
+    detail: '仅被选中的 11 个席位求解轻量多算法谜题，既能防止 ASIC 算力垄断，又让能耗保持极低水平。',
+    example: '每隔 30 秒 VRF 种子轮换一次委员会，所有解出答案的席位平分对应奖励。'
+  }),
+  model_d: Object.freeze({
+    plainTitle: '均衡区块奖励分配模型',
+    oneLiner: '将净区块奖励在主节点基础设施（45%）与活跃验证者/出块者（55%）之间均衡分配。',
+    detail: '扣除 7% 开发者国库后，净奖励的 35% 归被动 MN，10% 归 LLMQ 签名者，15% 归出块者（PoS 为 12% 质押者 + 3% 协调者），40% 平分给 11 个委员会席位。',
+    example: '空缺或未解出的席位奖励将自动按 50% 协议销毁 + 50% 开发者国库处理。'
+  }),
+  mescal: Object.freeze({
+    plainTitle: '无 Gas 声明式智能合约',
+    oneLiner: '基于无循环 JSON 模板直接编译为比特币脚本与 Taproot（kt1p...）输出的一层智能合约。',
+    detail: '原生支持担保托管（Escrow）、继承开关、HTLC 原子跨链与时间锁金库，执行结果确定且无 Gas 波动风险。',
+    example: '无需编写 Solidity，一键即可生成 2/3 仲裁托管的 kt1p... 合约地址。'
+  }),
+  taproot: Object.freeze({
+    plainTitle: '新一代隐私与合约地址',
+    oneLiner: 'kt1p... 地址同时支持 Schnorr 单签名快速花费和隐私化的 MESCAL 合约脚本分支。',
+    detail: '日常转账常用 KT...（P2PKH），而 kt1p...（BIP-350 Bech32m）可将未触发的合约条件隐藏在链下。',
+    example: '只有实际被触发的花费分支才会在区块链上公开。'
+  }),
+  masternode: Object.freeze({
+    plainTitle: '网络骨干服务器',
+    oneLiner: '以 4,200 KRISTA 作抵押的 24/7 全节点，参与 ADAM 区块验证与 LLMQ 终局签名。',
+    detail: '在 KTDIP3 热冷分离架构下，4,200 KRISTA 始终留在冷钱包中，VPS 仅保存没有资金花费权限的 BLS 运营密钥。',
+    example: '单台静态 IPv4 服务器支持同时托管多个主节点（Multi-MN）。'
+  }),
+  ktdip3: Object.freeze({
+    plainTitle: '链上确定性主节点标准',
+    oneLiner: '将主节点注册信息保存在链上（ProRegTx），严格分离所有者密钥与运营者密钥的协议标准。',
+    detail: '全网节点对活跃主节点集合计算结果完全一致，VPS 运营方永远无法动用您的抵押金。',
+    example: '在冷钱包中点击启动即可自动广播链上 ProRegTx 注册交易。'
+  }),
+  spv: Object.freeze({
+    plainTitle: '极速免同步轻节点验证',
+    oneLiner: '无需下载数 GB 完整区块链，仅凭 Merkle 证明与区块头即可安全核验交易。',
+    detail: '私钥永不离开您的设备；轻钱包仅查询公开脚本哈希、在本地签名并交叉比对多个服务器的区块高度。',
+    example: '轻钱包、浏览器插件和手机钱包数秒内即可就绪。'
+  }),
+  psbt: Object.freeze({
+    plainTitle: '离线与多方签名标准格式',
+    oneLiner: 'BIP174 标准格式，用于在联网设备与离线冷钱包或多方之间安全传递部分签名交易。',
+    detail: '在线观察钱包生成交易，离线设备完成签名后汇总并最终广播上链。',
+    example: '非常适合气隙冷签名或多人合资主节点场景。'
+  }),
+  cltv: Object.freeze({
+    plainTitle: '链上区块 / 时间锁',
+    oneLiner: '协议级规则，规定某笔输出在指定区块高度或时间到达前绝对不可被花费。',
+    detail: '一旦链上达到目标区块高度，该笔资金自动可用，您仍用原本私钥即可花费。',
+    example: '为 Coin-Lock、PoW-Lock 和 PoL 定期质押提供底层保障。'
+  }),
+  utxo: Object.freeze({
+    plainTitle: '钱包中的独立未花费币块',
+    oneLiner: '您的 KRISTA 余额由地址下所有未花费交易输出（UTXO）汇总而成。',
+    detail: '每个 UTXO 相互独立（可用、已锁仓或未成熟）。轻钱包转账时会自动避开并保护已锁仓的币块。',
+    example: '日常发送 KRISTA 时，钱包会自动跳过您锁定的 250 KRISTA Coin-Lock UTXO。'
+  }),
+  immature: Object.freeze({
+    plainTitle: '新奖励成熟期（100 区块）',
+    oneLiner: '新产出的挖矿、质押或主节点奖励需等待 100 个区块确认（主网约 50 分钟）方可使用。',
+    detail: '主网 100 区块（测试网 15 区块、回归测试网 10 区块）可防止孤块奖励被提前花费。',
+    example: '满 100 次确认后，未成熟余额将自动转入“可用余额”。'
+  })
+});
