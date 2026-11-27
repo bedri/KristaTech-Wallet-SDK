@@ -83,7 +83,7 @@ export const KRISTA_REGTEST: NetworkParams = {
   coinType: 1,
   messagePrefix: 'DarkNet Signed Message:\n',
   p2pPort: 27939,
-  rpcPort: 27919,
+  rpcPort: 27929,
   blockTimeSec: 10,
   minRelayFeePerKb: 10_000n,
   dustThreshold: 5_460n,

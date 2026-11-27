@@ -4,6 +4,7 @@ import {
   HDWallet,
   KRISTA_GLOSSARY,
   KRISTA_MAINNET,
+  OP,
   SATOSHIS_PER_KRISTA,
   SIGHASH_NONE,
   buildAndSignTransaction,
@@ -14,6 +15,7 @@ import {
   combinePsbts,
   computeBlockMerkleRoot,
   computeMerkleRootFromBranch,
+  concatBytes,
   createPsbt,
   decodePsbt,
   deserializeTransaction,
@@ -30,6 +32,7 @@ import {
   inspectPsbtSummary,
   kristaToSatoshis,
   partitionUtxos,
+  pushData,
   sanitizeExplorerBrowserUrl,
   satoshisToKrista,
   searchGlossary,
@@ -112,6 +115,109 @@ describe('Transactions, Locked UTXO Guard, PSBT, SPV & Glossary', () => {
 
     assert.equal(classifyScriptPubKey(cltvLocked).type, 'cltv_timelock');
     assert.equal(classifyScriptPubKey(cltvLocked).lockHeight, 6000);
+  });
+
+  it('classifies Core V4 BLS-pinned (13/17-token) and legacy (10/14-token) adam_coinlock / adam_powlock scripts and rejects malformed prefixes', () => {
+    assert.equal(OP.OP_2DROP, 0x6d);
+
+    const wallet = HDWallet.fromMnemonic(
+      'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about',
+      'mainnet'
+    );
+    const k0 = wallet.deriveP2pkh(0);
+    const ownerHash = hash160(k0.publicKey);
+    const lockHeight = 7000;
+    const cltvTail = buildCltvTimelockScript(lockHeight, ownerHash);
+
+    const legacyCoinlock = concatBytes(
+      pushData(k0.publicKey),
+      new Uint8Array([OP.OP_DROP]),
+      cltvTail
+    );
+    const legacyPowlock = concatBytes(
+      pushData(new Uint8Array(8).fill(0x01)),
+      pushData(new Uint8Array(32).fill(0x22)),
+      pushData(k0.publicKey),
+      new Uint8Array([OP.OP_DROP, OP.OP_DROP, OP.OP_DROP]),
+      cltvTail
+    );
+
+    const blsPubKey48 = new Uint8Array(48).fill(0xab);
+    const blsPoP96 = new Uint8Array(96).fill(0xcd);
+    const v4Prefix = concatBytes(
+      pushData(blsPubKey48),
+      pushData(blsPoP96),
+      new Uint8Array([OP.OP_2DROP])
+    );
+
+    const v4Coinlock = concatBytes(v4Prefix, legacyCoinlock);
+    const v4Powlock = concatBytes(v4Prefix, legacyPowlock);
+
+    const clsLegacyCoin = classifyScriptPubKey(legacyCoinlock);
+    assert.equal(clsLegacyCoin.type, 'adam_coinlock');
+    assert.equal(clsLegacyCoin.lockHeight, lockHeight);
+    assert.equal(bytesToHex(clsLegacyCoin.hash!), bytesToHex(ownerHash));
+
+    const clsV4Coin = classifyScriptPubKey(v4Coinlock);
+    assert.equal(clsV4Coin.type, 'adam_coinlock');
+    assert.equal(clsV4Coin.lockHeight, lockHeight);
+    assert.equal(bytesToHex(clsV4Coin.hash!), bytesToHex(ownerHash));
+
+    const clsLegacyPow = classifyScriptPubKey(legacyPowlock);
+    assert.equal(clsLegacyPow.type, 'adam_powlock');
+    assert.equal(clsLegacyPow.lockHeight, lockHeight);
+    assert.equal(bytesToHex(clsLegacyPow.hash!), bytesToHex(ownerHash));
+
+    const clsV4Pow = classifyScriptPubKey(v4Powlock);
+    assert.equal(clsV4Pow.type, 'adam_powlock');
+    assert.equal(clsV4Pow.lockHeight, lockHeight);
+    assert.equal(bytesToHex(clsV4Pow.hash!), bytesToHex(ownerHash));
+
+    // Malformed BLS prefix lengths (47B pubkey or 95B PoP) or wrong drop opcode must stay nonstandard
+    const badPkPrefix = concatBytes(
+      pushData(new Uint8Array(47).fill(0xab)),
+      pushData(blsPoP96),
+      new Uint8Array([OP.OP_2DROP])
+    );
+    const badPopPrefix = concatBytes(
+      pushData(blsPubKey48),
+      pushData(new Uint8Array(95).fill(0xcd)),
+      new Uint8Array([OP.OP_2DROP])
+    );
+    const badOpPrefix = concatBytes(
+      pushData(blsPubKey48),
+      pushData(blsPoP96),
+      new Uint8Array([OP.OP_DROP])
+    );
+
+    assert.equal(classifyScriptPubKey(concatBytes(badPkPrefix, legacyCoinlock)).type, 'nonstandard');
+    assert.equal(classifyScriptPubKey(concatBytes(badPopPrefix, legacyCoinlock)).type, 'nonstandard');
+    assert.equal(classifyScriptPubKey(concatBytes(badPkPrefix, legacyPowlock)).type, 'nonstandard');
+    assert.equal(classifyScriptPubKey(concatBytes(badPopPrefix, legacyPowlock)).type, 'nonstandard');
+    assert.equal(classifyScriptPubKey(concatBytes(badOpPrefix, legacyCoinlock)).type, 'nonstandard');
+    assert.equal(classifyScriptPubKey(concatBytes(v4Prefix, cltvTail)).type, 'nonstandard');
+
+    // Also verify partitionUtxos detects V4 BLS-pinned lock height directly from scriptPubKey
+    const v4Utxos: Utxo[] = [
+      {
+        txid: 'f1'.repeat(32),
+        vout: 0,
+        satoshis: 100n * SATOSHIS_PER_KRISTA,
+        scriptPubKey: v4Coinlock,
+        confirmations: 50
+      },
+      {
+        txid: 'f2'.repeat(32),
+        vout: 0,
+        satoshis: 10n * SATOSHIS_PER_KRISTA,
+        scriptPubKey: v4Powlock,
+        confirmations: 50
+      }
+    ];
+    assert.equal(partitionUtxos(v4Utxos, 6999, 'mainnet').locked.length, 2);
+    assert.equal(partitionUtxos(v4Utxos, 7000, 'mainnet').spendable.length, 2);
+
+    wallet.wipe();
   });
 
   it('builds & signs P2PKH TX, enforces 1000x OP_RETURN fee, and refuses locked-only sends', () => {

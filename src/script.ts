@@ -21,6 +21,7 @@ export const OP = {
   OP_TRUE: 0x51,
   OP_16: 0x60,
   OP_RETURN: 0x6a,
+  OP_2DROP: 0x6d,
   OP_DROP: 0x75,
   OP_DUP: 0x76,
   OP_EQUAL: 0x87,
@@ -338,45 +339,52 @@ export function classifyScriptPubKey(script: Uint8Array): ClassifiedScript {
       }
     }
 
-    // TX_ADAM_COINLOCK: <33B pubkey> OP_DROP <lock> OP_CLTV OP_DROP OP_DUP OP_HASH160 <20B> OP_EQUALVERIFY OP_CHECKSIG
+    const hasV4BlsPrefix =
+      tokens.length >= 3 &&
+      tokens[0]!.data?.length === 48 &&
+      tokens[1]!.data?.length === 96 &&
+      tokens[2]!.op === OP.OP_2DROP;
+    const minerTokens = hasV4BlsPrefix ? tokens.slice(3) : tokens;
+
+    // TX_ADAM_COINLOCK: [<48B blsPubKey> <96B blsPoP> OP_2DROP] <33B pubkey> OP_DROP <lock> OP_CLTV OP_DROP OP_DUP OP_HASH160 <20B> OP_EQUALVERIFY OP_CHECKSIG
     if (
-      tokens.length === 10 &&
-      tokens[0]!.data?.length === 33 &&
-      tokens[1]!.op === OP.OP_DROP &&
-      tokens[3]!.op === OP.OP_CHECKLOCKTIMEVERIFY &&
-      tokens[4]!.op === OP.OP_DROP &&
-      tokens[5]!.op === OP.OP_DUP &&
-      tokens[6]!.op === OP.OP_HASH160 &&
-      tokens[7]!.data?.length === 20 &&
-      tokens[8]!.op === OP.OP_EQUALVERIFY &&
-      tokens[9]!.op === OP.OP_CHECKSIG
+      minerTokens.length === 10 &&
+      minerTokens[0]!.data?.length === 33 &&
+      minerTokens[1]!.op === OP.OP_DROP &&
+      minerTokens[3]!.op === OP.OP_CHECKLOCKTIMEVERIFY &&
+      minerTokens[4]!.op === OP.OP_DROP &&
+      minerTokens[5]!.op === OP.OP_DUP &&
+      minerTokens[6]!.op === OP.OP_HASH160 &&
+      minerTokens[7]!.data?.length === 20 &&
+      minerTokens[8]!.op === OP.OP_EQUALVERIFY &&
+      minerTokens[9]!.op === OP.OP_CHECKSIG
     ) {
-      const lockHeight = readTokenLockHeight(tokens[2]!);
+      const lockHeight = readTokenLockHeight(minerTokens[2]!);
       if (lockHeight !== null) {
-        return { type: 'adam_coinlock', hash: tokens[7]!.data, lockHeight };
+        return { type: 'adam_coinlock', hash: minerTokens[7]!.data, lockHeight };
       }
     }
 
-    // TX_ADAM_POWLOCK: <nonce> <32B challenge> <33B pubkey> OP_DROP OP_DROP OP_DROP <lock> OP_CLTV OP_DROP OP_DUP OP_HASH160 <20B> OP_EQUALVERIFY OP_CHECKSIG
+    // TX_ADAM_POWLOCK: [<48B blsPubKey> <96B blsPoP> OP_2DROP] <nonce> <32B challenge> <33B pubkey> OP_DROP OP_DROP OP_DROP <lock> OP_CLTV OP_DROP OP_DUP OP_HASH160 <20B> OP_EQUALVERIFY OP_CHECKSIG
     if (
-      tokens.length === 14 &&
-      tokens[0]!.data !== undefined &&
-      tokens[1]!.data?.length === 32 &&
-      tokens[2]!.data?.length === 33 &&
-      tokens[3]!.op === OP.OP_DROP &&
-      tokens[4]!.op === OP.OP_DROP &&
-      tokens[5]!.op === OP.OP_DROP &&
-      tokens[7]!.op === OP.OP_CHECKLOCKTIMEVERIFY &&
-      tokens[8]!.op === OP.OP_DROP &&
-      tokens[9]!.op === OP.OP_DUP &&
-      tokens[10]!.op === OP.OP_HASH160 &&
-      tokens[11]!.data?.length === 20 &&
-      tokens[12]!.op === OP.OP_EQUALVERIFY &&
-      tokens[13]!.op === OP.OP_CHECKSIG
+      minerTokens.length === 14 &&
+      minerTokens[0]!.data !== undefined &&
+      minerTokens[1]!.data?.length === 32 &&
+      minerTokens[2]!.data?.length === 33 &&
+      minerTokens[3]!.op === OP.OP_DROP &&
+      minerTokens[4]!.op === OP.OP_DROP &&
+      minerTokens[5]!.op === OP.OP_DROP &&
+      minerTokens[7]!.op === OP.OP_CHECKLOCKTIMEVERIFY &&
+      minerTokens[8]!.op === OP.OP_DROP &&
+      minerTokens[9]!.op === OP.OP_DUP &&
+      minerTokens[10]!.op === OP.OP_HASH160 &&
+      minerTokens[11]!.data?.length === 20 &&
+      minerTokens[12]!.op === OP.OP_EQUALVERIFY &&
+      minerTokens[13]!.op === OP.OP_CHECKSIG
     ) {
-      const lockHeight = readTokenLockHeight(tokens[6]!);
+      const lockHeight = readTokenLockHeight(minerTokens[6]!);
       if (lockHeight !== null) {
-        return { type: 'adam_powlock', hash: tokens[11]!.data, lockHeight };
+        return { type: 'adam_powlock', hash: minerTokens[11]!.data, lockHeight };
       }
     }
   } catch {

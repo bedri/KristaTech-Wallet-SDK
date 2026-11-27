@@ -42,6 +42,9 @@ describe('Address, WIF & Payment URI codecs', () => {
       assert.equal(decoded.type, 'p2pkh');
     }
     assert.equal(isValidAddress(KRISTA_REGTEST.developerFundAddress, 'regtest'), true);
+    assert.equal(KRISTA_MAINNET.rpcPort, 27979);
+    assert.equal(KRISTA_TESTNET.rpcPort, 27919);
+    assert.equal(KRISTA_REGTEST.rpcPort, 27929);
   });
 
   it('encodes and decodes 2-byte Base58Check P2PKH, P2SH, and BIP-350 Bech32m Taproot addresses', () => {
