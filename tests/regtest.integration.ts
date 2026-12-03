@@ -25,7 +25,8 @@ import {
 } from '../dist/index.js';
 import type { SignableUtxo, Transaction } from '../dist/index.js';
 
-const KRISTATECHD_BIN = '/home/bedri/Coin-Projects/KristaTech-KRISTA/src/kristatechd';
+const KRISTATECHD_BIN =
+  process.env.KRISTATECHD_BIN ?? '/home/bedri/Coin-Projects/KristaTech-KRISTA/src/kristatechd';
 const RPC_USER = 'sdktest';
 const RPC_PASS = 'sdkpass';
 const TEST_MNEMONIC =
@@ -485,7 +486,7 @@ describe('KRISTA Regtest Live Integration (@kristatech/sdk <-> kristatechd)', ()
     assert.ok((confirmed.confirmations ?? 0) >= 1);
   });
 
-  it('F: broadcasts OP_RETURN transaction meeting KRISTA 1000x relay fee policy & confirms', async () => {
+  it('F: broadcasts OP_RETURN transaction meeting KRISTA MAX_OP_RETURN_RELAY policy & confirms', async () => {
     const wallet = HDWallet.fromMnemonic(TEST_MNEMONIC, 'regtest');
     const sender = wallet.deriveP2pkh(9);
     const change = wallet.deriveP2pkh(10);

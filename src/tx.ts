@@ -429,7 +429,7 @@ export function estimateMinRelayFee(
     fee = rate;
   }
   if (hasOpReturn) {
-    // Matches GetMinRelayFee in KristaTech-KRISTA/src/main.cpp:470
+    // Matches GetMinRelayFee in KristaTech-KRISTA/src/main.cpp:553 (standard relay fee, multiplier = 1n)
     fee *= net.opReturnFeeMultiplier;
   }
   return fee;

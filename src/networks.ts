@@ -4,8 +4,8 @@ import type { NetworkId, NetworkParams } from './types.js';
  * Consensus and wire parameters verified against KristaTech-KRISTA:
  * - src/chainparams.cpp (prefixes, BIP32/44, maturities, burn/treasury)
  * - src/chainparams.h (ports, Bech32 HRP)
- * - src/main.cpp (strMessageMagic, minRelayTxFee, 1000x OP_RETURN multiplier)
- * - src/script/standard.h (MAX_OP_RETURN_RELAY = 1024)
+ * - src/main.cpp (strMessageMagic, minRelayTxFee in GetMinRelayFee)
+ * - src/script/standard.h (MAX_OP_RETURN_RELAY = 83 bytes -> 80-byte payload)
  */
 export const KRISTA_MAINNET: NetworkParams = {
   id: 'mainnet',
@@ -27,8 +27,8 @@ export const KRISTA_MAINNET: NetworkParams = {
   blockTimeSec: 30,
   minRelayFeePerKb: 10_000n,
   dustThreshold: 5_460n,
-  opReturnFeeMultiplier: 1000n,
-  maxOpReturnBytes: 1024,
+  opReturnFeeMultiplier: 1n,
+  maxOpReturnBytes: 80,
   coinbaseMaturity: 100,
   burnAddresses: [
     'KTburnCYcDjF1GsXa5k3tc3eZrVVbqefyWr',
@@ -57,8 +57,8 @@ export const KRISTA_TESTNET: NetworkParams = {
   blockTimeSec: 30,
   minRelayFeePerKb: 10_000n,
   dustThreshold: 5_460n,
-  opReturnFeeMultiplier: 1000n,
-  maxOpReturnBytes: 1024,
+  opReturnFeeMultiplier: 1n,
+  maxOpReturnBytes: 80,
   coinbaseMaturity: 15,
   burnAddresses: [
     'ktBurn42LtQP2pJ2fS5X2kpRx4Sd86kNgx4',
@@ -87,8 +87,8 @@ export const KRISTA_REGTEST: NetworkParams = {
   blockTimeSec: 10,
   minRelayFeePerKb: 10_000n,
   dustThreshold: 5_460n,
-  opReturnFeeMultiplier: 1000n,
-  maxOpReturnBytes: 1024,
+  opReturnFeeMultiplier: 1n,
+  maxOpReturnBytes: 80,
   coinbaseMaturity: 10,
   burnAddresses: [
     'ktBurn42LtQP2pJ2fS5X2kpRx4Sd86kNgx4',

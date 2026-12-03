@@ -220,7 +220,7 @@ describe('Transactions, Locked UTXO Guard, PSBT, SPV & Glossary', () => {
     wallet.wipe();
   });
 
-  it('builds & signs P2PKH TX, enforces 1000x OP_RETURN fee, and refuses locked-only sends', () => {
+  it('builds & signs P2PKH TX, enforces 80B OP_RETURN limit / standard fee, and refuses locked-only sends', () => {
     const wallet = HDWallet.fromMnemonic(
       'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about',
       'mainnet'
@@ -268,7 +268,7 @@ describe('Transactions, Locked UTXO Guard, PSBT, SPV & Glossary', () => {
     assert.equal(getTxid(roundTrip), signed.txid);
     assert.equal(bytesToHex(serializeTransaction(roundTrip)), signed.hex);
 
-    // OP_RETURN transaction applies 1000x fee multiplier
+    // OP_RETURN transaction applies standard 1x fee multiplier and enforces 80-byte payload limit
     const opRetTx = buildAndSignTransaction({
       network: 'mainnet',
       utxos,
@@ -278,8 +278,20 @@ describe('Transactions, Locked UTXO Guard, PSBT, SPV & Glossary', () => {
       opReturnData: utf8ToBytes('KRISTA-NOTE-1')
     });
     assert.equal(opRetTx.hasOpReturn, true);
-    assert.ok(opRetTx.feeSatoshis >= KRISTA_MAINNET.minRelayFeePerKb * 100n);
+    assert.equal(KRISTA_MAINNET.opReturnFeeMultiplier, 1n);
+    assert.equal(KRISTA_MAINNET.maxOpReturnBytes, 80);
     assert.ok(opRetTx.feeSatoshis >= estimateMinRelayFee(opRetTx.size, true, 'mainnet'));
+    assert.ok(opRetTx.feeSatoshis < KRISTA_MAINNET.minRelayFeePerKb * 10n);
+    assert.throws(() =>
+      buildAndSignTransaction({
+        network: 'mainnet',
+        utxos,
+        destinations: [{ address: k1.address, satoshis: kristaToSatoshis('5') }],
+        changeAddress: k2.address,
+        currentHeight: 5000,
+        opReturnData: new Uint8Array(81)
+      })
+    );
 
     // Locked-only UTXO pool fails cleanly
     assert.throws(() =>

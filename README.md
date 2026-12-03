@@ -21,7 +21,7 @@ Zero-native-dependency TypeScript SDK powering KristaTech (`KRISTA`) light walle
   - Automatic protection for locked (`adam_coinlock`, `adam_powlock`, `cltv_timelock`) and immature (`<100` conf on Mainnet) UTXOs
   - `SIGVERSION_BASE` ECDSA signing (P2PKH, P2SH, CLTV PoL unlock)
   - KRISTA BIP-341 Taproot (`SignatureHashTaproot`) Schnorr key-path & MESCAL script-path `scriptSig` signing
-  - Enforces the consensus `1000x` `OP_RETURN` relay fee multiplier and absurd-fee guard
+  - Enforces the Core `80`-byte `OP_RETURN` data limit (`MAX_OP_RETURN_RELAY = 83` bytes total scriptPubKey) with standard relay fee and absurd-fee guard
   - BIP174 PSBT creation, signing, combining, finalization (`PSBT_IN_SCRIPTSIG`), and extraction
 - **SPV & Light Transports**:
   - `verifyMerkleProof` + multi-server `evaluateTipConsensus`

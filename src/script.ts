@@ -253,13 +253,14 @@ export function buildTaprootScript(xOnlyPubkey32: Uint8Array): Uint8Array {
   return concatBytes(new Uint8Array([OP.OP_1, 0x20]), xOnlyPubkey32);
 }
 
-export function buildOpReturnScript(data: Uint8Array, maxBytes = 1024): Uint8Array {
+export function buildOpReturnScript(data: Uint8Array, maxBytes = 80): Uint8Array {
   if (data.length > maxBytes) {
     throw new Error(`OP_RETURN payload ${data.length} bytes exceeds limit (${maxBytes})`);
   }
   const script = concatBytes(new Uint8Array([OP.OP_RETURN]), pushData(data));
-  if (script.length > maxBytes) {
-    throw new Error(`OP_RETURN script ${script.length} bytes exceeds relay limit (${maxBytes})`);
+  const maxScriptBytes = maxBytes + 3;
+  if (script.length > maxScriptBytes) {
+    throw new Error(`OP_RETURN script ${script.length} bytes exceeds relay limit (${maxScriptBytes})`);
   }
   return script;
 }
