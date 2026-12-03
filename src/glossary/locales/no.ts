@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_NO: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24-timers Låst Validatorplass',
-    oneLiner: 'Lås 250 KRISTA i din egen lommebok i 24 timer (2 880 blokker) for å kvalifisere for en dedikert validatorplass.',
+    oneLiner: 'Lås 250 KRISTA i lommeboken din i 24 timer (2 880 blokker) for å konkurrere om én av 5 Coin-Lock-plasser.',
     detail: 'Myntene dine forlater aldri dine private nøkler; en tidsbegrensning på kjeden (CLTV) hindrer bruk før målblokkhøyden og låser opp automatisk etterpå.',
-    example: 'Lås 250 KRISTA for å konkurrere om Coin-Lock-plassen og få en lik andel av komitébelønningen.'
+    example: 'Lås 250 KRISTA for å konkurrere om 5 Coin-Lock-plasser i 10-plasskomiteen ADAM (35%+).'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Utvinningsinngang med Lav Sikkerhet',
-    oneLiner: 'Lås 10 KRISTA og løs en rask CPU-oppgave for å delta i det åpne PoW-validatorsporet.',
-    detail: 'Utformet for å stanse Sybil-spam uten å kreve Masternode-kapital. Dine 10 KRISTA blir under dine nøkler og frigjøres etter 2 880 blokker.',
-    example: 'Registrer 10 KRISTA for å konkurrere om åpne PoW-plasser med lik belønning per plass.'
+    plainTitle: 'Tidligere PoW-Lock-Inngang (Utgått v2.3+)',
+    oneLiner: 'Historisk 10 KRISTA-lås som ble erstattet av KTIP-0016 til fordel for gratis 0 KRISTA-utvinning.',
+    detail: 'Beholdes kun for indeksering av eldre transaksjoner; nye utvinnere bruker 0 KRISTA (registerminer pow) eller 250 KRISTA Coin-Lock.',
+    example: 'Ingen 10 KRISTA-sikkerhet kreves lenger — start direkte med 0 KRISTA.'
   }),
   zerocoin_pow: Object.freeze({
     plainTitle: 'Gratis Start-utvinning (0 KRISTA)',
-    oneLiner: 'Bli med på utvinning med 0 KRISTA kun med CPU-kraft i en ~2-timers (240 blokker) prøveperiode.',
-    detail: 'Reserverer en fast åpen inngangsplass slik at nye brukere kan tjene sine første KRISTA direkte fra protokollen uten børs eller faucet.',
-    example: 'Start med 0 KRISTA, samle belønninger og oppgrader deretter til 10 KRISTA PoW-Lock.'
+    oneLiner: 'Bli med med 0 KRISTA via CPU-kraft i en ~2-timers (240 blokker, maks 150) prøveperiode.',
+    detail: 'Reserverer 5 faste plasser i 10-plasskomiteen ADAM slik at nye brukere tjener første KRISTA uten børs eller faucet.',
+    example: 'Start med 0 KRISTA, samle belønninger og gå deretter til 250 KRISTA Coin-Lock.'
   }),
   pol: Object.freeze({
     plainTitle: 'Tidslåst Staking-multiplikator (opptil 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_NO: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: 'En Masternode aktiv i 100 000 blokker får en 1,25x vektmultiplikator i tillegg til MN-inntektene.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Masternode Signeringsråd (Blokkfinalitet)',
-    oneLiner: 'En roterende gruppe Masternoder medsignerer hver blokk med aggregerte BLS-signaturer for ugjenkallelig finalitet.',
-    detail: 'Skalerer dynamisk fra 5 til 15 medlemmer (3/5 til 8/15 BFT-flertall) og deler 10% av netto blokkbelønning.',
+    plainTitle: 'Masternode Signeringsråd (2/3+1 BFT-Finalitet)',
+    oneLiner: 'Et roterende Masternode-quorum medsignerer hver blokk med kompakt O(1) 99B BLS-signatur.',
+    detail: 'Skalerer dynamisk fra 5 til 15 medlemmer (4/5 til 11/15 BFT-flertall) og deler opptil 35% av netto belønning (lag-1).',
     example: 'Når en blokk er signert av LLMQ-rådet, kan ikke kjeden reorganiseres i skjul.'
   }),
   adam: Object.freeze({
-    plainTitle: 'Kooperativ Blokkproduksjon (11+1)',
-    oneLiner: 'I stedet for et vinneren-tar-alt-kappløp samarbeider 11 valgte validatorer + 1 koordinator om hver blokk.',
-    detail: 'Bare de 11 valgte komitéplassene løser lette fleralgoritme-oppgaver, noe som hindrer ASIC-monopol og sparer strøm.',
-    example: 'Hvert 30. sekund roterer et nytt VRF-frø komiteen og betaler hver løste plass likt.'
+    plainTitle: 'Kooperativ Blokkproduksjon (KTIP-0016 5+5)',
+    oneLiner: 'Streng rolleseparasjon: en 10-plass utvinnerkomité (5 Coin-Lock + 5 Gratis) samarbeider med MN-koordinatorer.',
+    detail: 'Kun de 10 utvinnerplassene løser 17-algoritme-oppgaver mens Masternoder håndterer LLMQ-finalitet og koordinering.',
+    example: 'Hvert 30. sekund roterer et VRF-frø 5+5-komiteen og betaler hver løste plass likt.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Balansert Belønningsfordeling',
-    oneLiner: 'Fordeler nettobelønningen mellom Masternode-infrastruktur (45%) og aktive validatorer/produsenter (55%).',
-    detail: 'Etter 7% Utviklerfond går 35% til passiv MN, 10% til LLMQ-signatører, 15% til blokkprodusent (12% staker + 3% koordinator i PoS) og 40% likt på 11 plasser.',
-    example: 'Ubesatte plassandeler deles automatisk 50% til brenning og 50% til Utviklerfondet.'
+    plainTitle: 'Balansert Model D-Fordeling (45/35/20)',
+    oneLiner: 'Fordeler 93%-nettopuljen mellom Masternoder (45%), ADAM-utvinnere (35%+) og Produsenter (20%) via KTIP-0015.',
+    detail: 'Etter 7% Utviklerfond (240-blokk epoke): 10% passiv MN, opptil 35% LLMQ (ved M < 25 flyttes M/25-overskudd til ADAM), 35%+ til 10 plasser og 20% produsent (17% staker + 3% coord).',
+    example: 'Ubesatte plasser deles via KTBRN 50% til brenning og 50% til Utviklerfondet.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Deklarative Smarte Kontrakter uten Gas',
@@ -95,7 +95,7 @@ export const LOCALE_NO: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'On-Chain Blokk-/Tidslås',
     oneLiner: 'Protokollregel som hindrer at en utgang brukes før en valgt blokkhøyde eller tidspunkt.',
     detail: 'Når målblokkhøyden er nådd blir midlene automatisk tilgjengelige med din vanlige private nøkkel.',
-    example: 'Styrer Coin-Lock, PoW-Lock og PoL-stakingmultiplikatorer.'
+    example: 'Styrer Coin-Lock (250 KRISTA) og PoL-stakingmultiplikatorer.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Ubrukte Myntdeler i Lommeboken',

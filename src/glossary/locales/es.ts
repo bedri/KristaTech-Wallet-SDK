@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_ES: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: 'Asiento de Validador Bloqueado 24h',
-    oneLiner: 'Bloquea 250 KRISTA en tu propia billetera durante 24 horas (2.880 bloques) para optar a un asiento prioritario de validador.',
+    oneLiner: 'Bloquea 250 KRISTA en tu billetera durante 24 horas (2.880 bloques) para optar a uno de los 5 asientos Coin-Lock.',
     detail: 'Tus monedas nunca salen de tus claves privadas; un bloqueo temporal en cadena (CLTV) impide gastarlas hasta la altura objetivo y luego las libera automáticamente.',
-    example: 'Bloquea 250 KRISTA para competir por el asiento Coin-Lock y recibir una parte igualitaria del 40% del comité.'
+    example: 'Bloquea 250 KRISTA para competir por los 5 asientos Coin-Lock del comité ADAM de 10 puestos (35%+).'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Entrada a Minería con Bajo Colateral',
-    oneLiner: 'Bloquea 10 KRISTA y resuelve un breve acertijo de CPU para entrar en la pista abierta de validadores PoW.',
-    detail: 'Diseñado para frenar el spam sin exigir el capital de un Masternode. Tus 10 KRISTA permanecen bajo tus claves y se desbloquean tras 2.880 bloques.',
-    example: 'Regístrate con 10 KRISTA para competir por asientos PoW abiertos con recompensas iguales por asiento.'
+    plainTitle: 'Entrada PoW-Lock Histórica (Retirada v2.3+)',
+    oneLiner: 'Antiguo bloqueo de 10 KRISTA retirado por KTIP-0016 en favor de la minería gratuita de 0 KRISTA.',
+    detail: 'Conservado solo para indexar transacciones antiguas; los nuevos mineros usan 0 KRISTA (registerminer pow) o 250 KRISTA Coin-Lock.',
+    example: 'Ya no se requiere depositar 10 KRISTA; comienza directamente con 0 KRISTA.'
   }),
   zerocoin_pow: Object.freeze({
-    plainTitle: 'Minería Inicial sin Saldo (0 KRISTA)',
-    oneLiner: 'Únete a la minería con 0 KRISTA resolviendo un cálculo de CPU para un turno de ~2 horas (240 bloques).',
-    detail: 'Reserva un cupo permanente de acceso abierto para que nuevos usuarios ganen sus primeros KRISTA directamente del protocolo sin pasar por un exchange.',
-    example: 'Empieza con 0 KRISTA, acumula recompensas y asciende luego a un asiento PoW-Lock de 10 KRISTA.'
+    plainTitle: 'Minería Inicial Gratuita (0 KRISTA)',
+    oneLiner: 'Únete a la minería con 0 KRISTA vía cálculo de CPU por una sesión de ~2 horas (240 bloques, límite 150 mineros).',
+    detail: 'Reserva 5 puestos permanentes en el comité ADAM de 10 asientos para que nuevos usuarios ganen KRISTA sin exchange ni faucet.',
+    example: 'Empieza con 0 KRISTA, acumula recompensas y da el salto a un asiento Coin-Lock de 250 KRISTA.'
   }),
   pol: Object.freeze({
     plainTitle: 'Multiplicador de Staking por Plazo (hasta 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_ES: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: 'Un Masternode continuo durante 100.000 bloques recibe un multiplicador 1.25x junto a sus pagos de MN.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Consejo Firmante de Masternodes (Finalidad)',
-    oneLiner: 'Un grupo rotatorio de Masternodes firma cada bloque con firmas BLS agregadas para sellar su finalidad irreversible.',
-    detail: 'Escala de 5 a 15 miembros (mayoría BFT de 3/5 a 8/15) y comparte el 10% de la recompensa neta de cada bloque.',
+    plainTitle: 'Consejo Firmante de Masternodes (Finalidad BFT 2/3+1)',
+    oneLiner: 'Un quórum rotatorio de Masternodes firma cada bloque con firmas BLS compactas O(1) de 99 bytes para finalidad irreversible.',
+    detail: 'Escala de 5 a 15 miembros (mayoría BFT de 4/5 a 11/15) y comparte hasta el 35% de la recompensa neta (lag-1).',
     example: 'Cuando un bloque recibe la firma LLMQ, se elimina el riesgo de reorganizaciones silenciosas o doble gasto.'
   }),
   adam: Object.freeze({
-    plainTitle: 'Producción Cooperativa de Bloques (11+1)',
-    oneLiner: 'En lugar de una carrera donde uno gana todo, 11 validadores elegidos + 1 coordinador cooperan para producir cada bloque.',
-    detail: 'Solo los 11 asientos elegidos resuelven acertijos multialgoritmo ligeros, evitando monopolios ASIC con mínimo consumo eléctrico.',
-    example: 'Cada 30 segundos una semilla VRF rota el comité y paga por igual a cada asiento resuelto.'
+    plainTitle: 'Producción Cooperativa de Bloques (KTIP-0016 5+5)',
+    oneLiner: 'Separación estricta de roles: un comité minero de 10 asientos (5 Coin-Lock + 5 Gratis) coopera con coordinadores MN.',
+    detail: 'Solo los 10 asientos mineros resuelven acertijos de 17 algoritmos mientras los Masternodes gestionan LLMQ y coordinación.',
+    example: 'Cada 30 segundos una semilla VRF rota el comité 5+5 y paga por igual a cada asiento resuelto.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Distribución Equilibrada de Recompensas',
-    oneLiner: 'Reparte el premio neto entre infraestructura Masternode (45%) y validadores/productores activos (55%).',
-    detail: 'Tras el 7% de Tesorería de Desarrollo, 35% va al MN pasivo, 10% a firmantes LLMQ, 15% al productor (12% staker + 3% coordinador en PoS) y 40% entre los 11 asientos.',
-    example: 'Las recompensas de asientos vacíos se dividen 50% a quema automática y 50% a la Tesorería.'
+    plainTitle: 'Distribución Equilibrada Model D (45/35/20)',
+    oneLiner: 'Reparte el 93% neto entre Masternodes (45%), mineros ADAM (35%+) y Productores (20%) mediante KTIP-0015.',
+    detail: 'Tras el 7% de Tesorería (época de 240 bloques): 10% al MN pasivo, hasta 35% a firmantes LLMQ (con M < 25 el excedente M/25 pasa a ADAM), 35%+ a los 10 asientos y 20% al productor (17% staker + 3% coord).',
+    example: 'Las recompensas vacías se dividen vía KTBRN en 50% quema automática y 50% Tesorería.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Contratos Inteligentes sin Gas',
@@ -95,7 +95,7 @@ export const LOCALE_ES: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'Bloqueo Temporal por Bloque o Fecha',
     oneLiner: 'Regla del protocolo que impide gastar una salida antes de una altura de bloque o marca de tiempo elegida.',
     detail: 'Cuando la cadena alcanza la altura fijada, la salida vuelve a ser gastable automáticamente con tu clave normal.',
-    example: 'Es el mecanismo base detrás de Coin-Lock, PoW-Lock y el staking PoL.'
+    example: 'Es el mecanismo base detrás de Coin-Lock (250 KRISTA) y el staking PoL.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Monedas Individuales sin Gastar',

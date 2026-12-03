@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_DA: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24-timers Låst Validatorplads',
-    oneLiner: 'Lås 250 KRISTA i din egen tegnebog i 24 timer (2.880 blokke) for at kvalificere dig til en dedikeret validatorplads.',
+    oneLiner: 'Lås 250 KRISTA i din tegnebog i 24 timer (2.880 blokke) for at dyste om én af 5 Coin-Lock-pladser.',
     detail: 'Dine mønter forlader aldrig dine private nøgler; en tidslås på kæden (CLTV) blokerer forbrug indtil målblokhøjden og frigiver automatisk bagefter.',
-    example: 'Lås 250 KRISTA for at konkurrere om Coin-Lock-pladsen og dele komitébelønningens 40% ligeligt.'
+    example: 'Lås 250 KRISTA for at konkurrere om 5 Coin-Lock-pladser i 10-pladskomitéen ADAM (35%+).'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Mining-adgang med Lav Sikkerhedsstillelse',
-    oneLiner: 'Lås 10 KRISTA og løs en let CPU-opgave for at deltage i det åbne PoW-validatorspor.',
-    detail: 'Designet til at bremse Sybil-spam uden krav om Masternode-kapital. Dine 10 KRISTA forbliver under dine nøgler og frigives efter 2.880 blokke.',
-    example: 'Registrer med 10 KRISTA for at dyste om åbne PoW-pladser med ligelig belønning pr. plads.'
+    plainTitle: 'Tidligere PoW-Lock-Adgang (Udfaset v2.3+)',
+    oneLiner: 'Historisk 10 KRISTA-låsning der i KTIP-0016 er erstattet af gratis 0 KRISTA-adgang.',
+    detail: 'Bevares kun til indeksering af ældre transaktioner; nye minere bruger 0 KRISTA (registerminer pow) eller 250 KRISTA Coin-Lock.',
+    example: 'Der kræves ikke længere 10 KRISTA — begynd direkte med 0 KRISTA.'
   }),
   zerocoin_pow: Object.freeze({
     plainTitle: 'Gratis Starter-mining (0 KRISTA)',
-    oneLiner: 'Deltag i mining med 0 KRISTA udelukkende via CPU-kraft til en ~2-timers (240 blokke) prøveplads.',
-    detail: 'Reserverer en fast åben adgangsplads, så nye brugere kan tjene deres første KRISTA direkte fra protokollen uden børs eller faucet.',
-    example: 'Start med 0 KRISTA, opspar belønninger og opgrader derefter til en 10 KRISTA PoW-Lock-plads.'
+    oneLiner: 'Deltag med 0 KRISTA via CPU-kraft til en ~2-timers (240 blokke, loft 150) prøveplads.',
+    detail: 'Reserverer 5 faste pladser i 10-pladskomitéen ADAM så nye brugere kan optjene KRISTA uden børs eller faucet.',
+    example: 'Start med 0 KRISTA, opspar belønninger og skift til en 250 KRISTA Coin-Lock-plads.'
   }),
   pol: Object.freeze({
     plainTitle: 'Tidslåst Staking-multiplikator (op til 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_DA: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: 'En Masternode aktiv gennem 100.000 blokke opnår en 1,25x vægtmultiplikator oven i sine MN-belønninger.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Masternode Signeringsråd (Blokfinalitet)',
-    oneLiner: 'En roterende gruppe Masternoder medsignerer hver blok med aggregerede BLS-signaturer for uigenkaldelig finalitet.',
-    detail: 'Skalerer dynamisk fra 5 til 15 medlemmer (3/5 til 8/15 BFT-flertal) og deler 10% af netto blokbelønningen.',
+    plainTitle: 'Masternode Signeringsråd (2/3+1 BFT-Finalitet)',
+    oneLiner: 'Et roterende Masternode-quorum medsignerer hver blok med kompakt O(1) 99B BLS-signatur.',
+    detail: 'Skalerer dynamisk fra 5 til 15 medlemmer (4/5 til 11/15 BFT-flertal) og deler op til 35% af netto belønning (lag-1).',
     example: 'Når en blok er signeret af LLMQ-rådet, kan kæden ikke omorganiseres i det skjulte.'
   }),
   adam: Object.freeze({
-    plainTitle: 'Kooperativ Blokproduktion (11+1)',
-    oneLiner: 'I stedet for et vinderen-tager-alt-kapløb samarbejder 11 valgte validatorer + 1 koordinator om hver blok.',
-    detail: 'Kun de 11 valgte komitépladser løser lette multialgoritme-opgaver, hvilket hindrer ASIC-monopol og holder strømforbruget lavt.',
-    example: 'Hvert 30. sekund roterer et nyt VRF-frø komiteen og betaler hver løst plads ligeligt.'
+    plainTitle: 'Kooperativ Blokproduktion (KTIP-0016 5+5)',
+    oneLiner: 'Skarp rolleopdeling: en 10-plads minerkomité (5 Coin-Lock + 5 Gratis) arbejder sammen med MN-koordinatorer.',
+    detail: 'Kun de 10 minepladser løser 17-algoritme-opgaver mens Masternoder varetager LLMQ-finalitet og koordinering.',
+    example: 'Hvert 30. sekund roterer et VRF-frø 5+5-komitéen og betaler hver løst plads ligeligt.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Afbalanceret Belønningsfordeling',
-    oneLiner: 'Fordeler nettobelønningen mellem Masternode-infrastruktur (45%) og aktive validatorer/producenter (55%).',
-    detail: 'Efter 7% Udviklerkasse går 35% til passiv MN, 10% til LLMQ-underskrivere, 15% til blokproducent (12% staker + 3% koordinator i PoS) og 40% ligeligt til 11 pladser.',
-    example: 'Uindfriede pladsandele går automatisk 50% til protokolafbrænding og 50% til Udviklerkassen.'
+    plainTitle: 'Afbalanceret Model D-Fordeling (45/35/20)',
+    oneLiner: 'Fordeler 93%-nettopuljen mellem Masternoder (45%), ADAM-minere (35%+) og Producenter (20%) via KTIP-0015.',
+    detail: 'Efter 7% Udviklerkasse (240-blok epoke): 10% passiv MN, op til 35% LLMQ (ved M < 25 skydes M/25-overskud til ADAM), 35%+ til 10 pladser og 20% producent (17% staker + 3% coord).',
+    example: 'Ubesatte pladser fordeles via KTBRN 50% til afbrænding og 50% til Udviklerkassen.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Deklarative Småkontrakter uden Gas',
@@ -95,7 +95,7 @@ export const LOCALE_DA: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'On-Chain Blok-/Tidslås',
     oneLiner: 'Protokolregel der forhindrer at et output bruges før en valgt blokhøjde eller tidspunkt.',
     detail: 'Når målblokhøjden er nået, frigives midlerne automatisk til brug med din normale private nøgle.',
-    example: 'Driver Coin-Lock, PoW-Lock og PoL-stakingmultiplikatorer.'
+    example: 'Driver Coin-Lock (250 KRISTA) og PoL-stakingmultiplikatorer.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Uforbrugte Møntstykker i Tegnebogen',

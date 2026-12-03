@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_ZH: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24小时锁仓验证者席位',
-    oneLiner: '在自己钱包中锁定 250 KRISTA 持续 24 小时（2,880 个区块），即可竞争专属委员会验证席位。',
+    oneLiner: '在自己钱包中锁定 250 KRISTA 持续 24 小时（2,880 个区块），竞争 5 个专属 Coin-Lock 席位之一。',
     detail: '您的币始终留在个人私钥控制下；链上时间锁（CLTV）会在达到目标区块高度前禁止花费，到期后自动解锁。',
-    example: '锁定 250 KRISTA 参与 Coin-Lock 席位竞争，与已解出的委员会成员平分 40% 席位奖励。'
+    example: '锁定 250 KRISTA 参与 10 席位 ADAM 委员会中的 5 个 Coin-Lock 席位竞争，共享 35%+ 净奖励。'
   }),
   pow_lock: Object.freeze({
-    plainTitle: '低门槛抵押挖矿入口',
-    oneLiner: '锁定 10 KRISTA 并解出一道轻量 CPU 谜题，即可进入开放 PoW 验证者通道。',
-    detail: '旨在无需主节点高额本金即可防止女巫垃圾攻击。您的 10 KRISTA 仍由个人私钥保管，2,880 个区块后自动解锁。',
-    example: '凭 10 KRISTA 注册即可参与开放 PoW 席位竞争，按席位平均获得奖励。'
+    plainTitle: '历史 PoW-Lock 入口（v2.3+ 已退役）',
+    oneLiner: '曾用于抵押 10 KRISTA 挖矿的旧机制，现已被 KTIP-0016 的 0 KRISTA 免费参与取代。',
+    detail: '仅保留用于解析历史链上交易；新矿工使用 0 KRISTA（registerminer pow）或 250 KRISTA Coin-Lock。',
+    example: '无需再抵押 10 KRISTA —— 直接从 0 KRISTA 开始挖矿。'
   }),
   zerocoin_pow: Object.freeze({
     plainTitle: '零余额新手起步挖矿（0 KRISTA）',
-    oneLiner: '无需持有 KRISTA，仅靠 CPU 算力即可注册约 2 小时（240 个区块）的新手体验席位。',
-    detail: '保留永久开放的零门槛入口，让新用户不依赖交易所或水龙头也能直接从协议获得第一笔 KRISTA。',
-    example: '从 0 KRISTA 起步累积出块收益后，即可升级至 10 KRISTA PoW-Lock 席位。'
+    oneLiner: '无需持有 KRISTA，仅靠 CPU 算力即可注册约 2 小时（240 区块、容量上限 150 人）的新手席位。',
+    detail: '在 10 席位 ADAM 委员会中保留 5 个永久免费席位，让新用户无需交易所或水龙头即可获取收益。',
+    example: '从 0 KRISTA 起步累积出块收益后，可进阶至 250 KRISTA Coin-Lock 席位。'
   }),
   pol: Object.freeze({
     plainTitle: '定期锁仓质押倍增器（最高 3x）',
@@ -38,22 +38,22 @@ export const LOCALE_ZH: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: '连续稳定在线 100,000 个区块的主节点可在 MN 收益之外享有 1.25x 质押权重。'
   }),
   llmq: Object.freeze({
-    plainTitle: '主节点签名委员会（区块终局性）',
-    oneLiner: '由轮值主节点小组通过聚合 BLS 签名为每个区块共同背书，锁定不可逆的区块终局性。',
-    detail: '随全网活跃主节点数量动态扩展为 5 至 15 名成员（3/5 至 8/15 BFT 多数），共同分享净区块奖励的 10%。',
+    plainTitle: '主节点签名委员会（2/3+1 BFT 终局性）',
+    oneLiner: '由轮值主节点法定人数通过 O(1) 99字节紧凑 BLS 签名为每个区块背书终局性。',
+    detail: '随全网活跃主节点数量动态扩展为 5 至 15 名成员（4/5 至 11/15 BFT 多数），按滞后1块共享最高 35% 净区块奖励。',
     example: '一旦区块获得 LLMQ 群体签名，攻击者便无法暗中进行双花或分叉重组。'
   }),
   adam: Object.freeze({
-    plainTitle: '11+1 协作式区块生产系统',
-    oneLiner: '不再赢者通吃，而是每块随机选出 11 名验证者与 1 名协调者共同出块。',
-    detail: '仅被选中的 11 个席位求解轻量多算法谜题，既能防止 ASIC 算力垄断，又让能耗保持极低水平。',
-    example: '每隔 30 秒 VRF 种子轮换一次委员会，所有解出答案的席位平分对应奖励。'
+    plainTitle: 'KTIP-0016 5+5 协作式区块生产',
+    oneLiner: '严格角色分离：10 席位矿工委员会（5 锁仓 + 5 免费）与主节点协调者协同出块。',
+    detail: '仅被选中的 10 个矿工席位求解 17 种轻量算法，主节点专注 LLMQ 终局性与协调。',
+    example: '每 30 秒 VRF 种子轮换 5+5 矿工委员会，所有解出答案的席位平分对应奖励。'
   }),
   model_d: Object.freeze({
-    plainTitle: '均衡区块奖励分配模型',
-    oneLiner: '将净区块奖励在主节点基础设施（45%）与活跃验证者/出块者（55%）之间均衡分配。',
-    detail: '扣除 7% 开发者国库后，净奖励的 35% 归被动 MN，10% 归 LLMQ 签名者，15% 归出块者（PoS 为 12% 质押者 + 3% 协调者），40% 平分给 11 个委员会席位。',
-    example: '空缺或未解出的席位奖励将自动按 50% 协议销毁 + 50% 开发者国库处理。'
+    plainTitle: '均衡 Model D 分配模型（45/35/20）',
+    oneLiner: '通过 KTIP-0015 将 93% 净奖励在主节点（45%）、ADAM 矿工（35%+）与出块者（20%）间分配。',
+    detail: '扣除 7% 开发者国库（240 区块周期）后：10% 归被动 MN，最高 35% 归 LLMQ（当 M < 25 时剩余 M/25 份额划归 ADAM），35%+ 归 10 席位，20% 归出块者（PoS 为 17% 质押 + 3% 协调）。',
+    example: '空缺席位奖励通过 KTBRN 自动按 50% 销毁 + 50% 国库处理。'
   }),
   mescal: Object.freeze({
     plainTitle: '无 Gas 声明式智能合约',
@@ -95,7 +95,7 @@ export const LOCALE_ZH: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: '链上区块 / 时间锁',
     oneLiner: '协议级规则，规定某笔输出在指定区块高度或时间到达前绝对不可被花费。',
     detail: '一旦链上达到目标区块高度，该笔资金自动可用，您仍用原本私钥即可花费。',
-    example: '为 Coin-Lock、PoW-Lock 和 PoL 定期质押提供底层保障。'
+    example: '为 Coin-Lock (250 KRISTA) 与 PoL 定期质押提供底层保障。'
   }),
   utxo: Object.freeze({
     plainTitle: '钱包中的独立未花费币块',

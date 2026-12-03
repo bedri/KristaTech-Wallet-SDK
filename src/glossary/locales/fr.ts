@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_FR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: 'Siège de Validateur Verrouillé 24h',
-    oneLiner: 'Verrouillez 250 KRISTA dans votre propre portefeuille pendant 24h (2 880 blocs) pour accéder à un siège dédié du comité.',
+    oneLiner: 'Verrouillez 250 KRISTA dans votre portefeuille pendant 24h (2 880 blocs) pour briguer l’un des 5 sièges Coin-Lock.',
     detail: 'Vos fonds ne quittent jamais vos clés privées : un verrou temporel on-chain (CLTV) empêche toute dépense avant la hauteur cible puis débloque automatiquement.',
-    example: 'Verrouillez 250 KRISTA pour concourir au siège Coin-Lock et partager équitablement la prime du comité.'
+    example: 'Verrouillez 250 KRISTA pour concourir aux 5 sièges Coin-Lock du comité ADAM de 10 places (35%+).'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Entrée de Minage à Faible Collatéral',
-    oneLiner: 'Verrouillez 10 KRISTA et résolvez un léger défi CPU pour entrer dans la file ouverte de validation PoW.',
-    detail: 'Conçu pour bloquer le spam Sybil sans exiger un capital de Masternode. Vos 10 KRISTA restent sous votre contrôle et se libèrent après 2 880 blocs.',
-    example: 'Inscrivez-vous avec 10 KRISTA pour concourir aux sièges ouverts à récompense égale.'
+    plainTitle: 'Ancienne Entrée PoW-Lock (Retirée v2.3+)',
+    oneLiner: 'Ancien verrouillage de 10 KRISTA retiré par KTIP-0016 au profit du minage gratuit à 0 KRISTA.',
+    detail: 'Conservé uniquement pour indexer les transactions historiques ; les mineurs utilisent 0 KRISTA (registerminer pow) ou 250 KRISTA Coin-Lock.',
+    example: 'Aucun dépôt de 10 KRISTA n’est requis : démarrez directement avec 0 KRISTA.'
   }),
   zerocoin_pow: Object.freeze({
-    plainTitle: 'Minage de Départ sans Solde (0 KRISTA)',
-    oneLiner: 'Rejoignez le minage avec 0 KRISTA via un calcul CPU pour une session d’essai d’environ 2 heures (240 blocs).',
-    detail: 'Réserve un créneau d’entrée permanent afin que les nouveaux utilisateurs gagnent leurs premiers KRISTA directement sans passer par une bourse.',
-    example: 'Démarrez à 0 KRISTA, cumulez vos récompenses puis passez au palier 10 KRISTA PoW-Lock.'
+    plainTitle: 'Minage de Départ Gratuit (0 KRISTA)',
+    oneLiner: 'Rejoignez le minage avec 0 KRISTA via un calcul CPU pour une session d’essai d’environ 2h (240 blocs, plafond 150).',
+    detail: 'Réserve 5 places permanentes dans le comité ADAM de 10 sièges pour permettre aux nouveaux utilisateurs de gagner leurs premiers KRISTA.',
+    example: 'Démarrez à 0 KRISTA, cumulez vos récompenses puis passez au palier Coin-Lock à 250 KRISTA.'
   }),
   pol: Object.freeze({
     plainTitle: 'Multiplicateur de Staking à Terme (jusqu’à 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_FR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: 'Un Masternode actif sur 100 000 blocs reçoit un multiplicateur de 1,25x en plus de ses revenus MN.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Conseil de Signature Masternode (Finalité)',
-    oneLiner: 'Un quorum tournant de Masternodes cosigne chaque bloc via signatures BLS agrégées pour sceller sa finalité.',
-    detail: 'S’ajuste de 5 à 15 membres (majorité BFT de 3/5 à 8/15) et partage 10% de la récompense nette du bloc.',
+    plainTitle: 'Conseil de Signature Masternode (Finalité BFT 2/3+1)',
+    oneLiner: 'Un quorum tournant de Masternodes cosigne chaque bloc via signature BLS compacte O(1) de 99 octets.',
+    detail: 'S’ajuste de 5 à 15 membres (majorité BFT de 4/5 à 11/15) et partage jusqu’à 35% de la récompense nette (lag-1).',
     example: 'Une fois signé par le quorum LLMQ, un bloc ne peut plus être réorganisé silencieusement.'
   }),
   adam: Object.freeze({
-    plainTitle: 'Production Coopérative de Blocs (11+1)',
-    oneLiner: 'Au lieu d’une course où le gagnant prend tout, 11 validateurs élus et 1 coordinateur scellent ensemble chaque bloc.',
-    detail: 'Seuls les 11 sièges choisis résolvent des énigmes multi-algorithmes légères, freinant la centralisation ASIC tout en réduisant l’énergie.',
-    example: 'Toutes les 30 secondes, une graine VRF renouvelle le comité et paie chaque siège résolu à parts égales.'
+    plainTitle: 'Production Coopérative de Blocs (KTIP-0016 5+5)',
+    oneLiner: 'Séparation stricte des rôles : un comité minier de 10 sièges (5 Coin-Lock + 5 Gratuits) coopère avec les MN coordinateurs.',
+    detail: 'Seuls les 10 sièges miniers résolvent des énigmes à 17 algorithmes pendant que les Masternodes assurent LLMQ et coordination.',
+    example: 'Toutes les 30 secondes, une graine VRF renouvelle le comité 5+5 et paie chaque siège résolu à parts égales.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Répartition Équitable des Récompenses',
-    oneLiner: 'Partage la prime nette entre l’infrastructure Masternode (45%) et les validateurs/producteurs actifs (55%).',
-    detail: 'Après 7% de Trésorerie Développeur, 35% vont au MN passif, 10% aux signataires LLMQ, 15% au producteur (12% staker + 3% coordinateur en PoS) et 40% à parts égales aux 11 sièges.',
-    example: 'Tout siège non résolu est réparti à 50% en destruction automatique et 50% en Trésorerie.'
+    plainTitle: 'Répartition Équilibrée Model D (45/35/20)',
+    oneLiner: 'Partage les 93% nets entre Masternodes (45%), mineurs ADAM (35%+) et Producteurs (20%) via KTIP-0015.',
+    detail: 'Après 7% de Trésorerie (époque 240 blocs) : 10% MN passif, jusqu’à 35% LLMQ (si M < 25 le surplus M/25 va à ADAM), 35%+ aux 10 sièges et 20% au producteur (17% staker + 3% coord).',
+    example: 'Les sièges vacants sont répartis via KTBRN à 50% en destruction automatique et 50% en Trésorerie.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Contrats Intelligents Déclaratifs sans Gas',
@@ -95,7 +95,7 @@ export const LOCALE_FR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'Verrou Temporel par Bloc ou Date',
     oneLiner: 'Règle de protocole bloquant la dépense d’une sortie avant une hauteur de bloc ou une date donnée.',
     detail: 'À l’échéance fixée, la sortie redevient automatiquement dépensable avec votre clé privée habituelle.',
-    example: 'Sert de socle technique à Coin-Lock, PoW-Lock et aux multiplicateurs PoL.'
+    example: 'Sert de socle technique à Coin-Lock (250 KRISTA) et aux multiplicateurs PoL.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Pièces Individuelles Non Dépensées',

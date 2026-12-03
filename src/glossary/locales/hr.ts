@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_HR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24-satno Zaključano Mjesto Validatora',
-    oneLiner: 'Zaključajte 250 KRISTA u vlastitom novčaniku na 24 sata (2.880 blokova) kako biste konkurirali za mjesto u odboru validatora.',
+    oneLiner: 'Zaključajte 250 KRISTA u novčaniku na 24 sata (2.880 blokova) kako biste konkurirali za jedno od 5 Coin-Lock mjesta.',
     detail: 'Vaši novčići nikada ne napuštaju vaše privatne ključeve; vremensko zaključavanje na lancu (CLTV) sprječava trošenje do ciljne visine bloka te se potom automatski otključava.',
-    example: 'Zaključajte 250 KRISTA za natjecanje u Coin-Lock stazi i jednak udio u 40% nagrade odbora.'
+    example: 'Zaključajte 250 KRISTA za natjecanje za 5 Coin-Lock mjesta u 10-članom odboru ADAM (35%+).'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Ulaz u Rudarenje uz Niski Polog',
-    oneLiner: 'Zaključajte 10 KRISTA i riješite kratki CPU zadatak za ulazak u otvorenu PoW skupinu validatora.',
-    detail: 'Osmišljeno za sprječavanje Sybil spama bez potrebe za velikim Masternode kapitalom. Vaših 10 KRISTA ostaje pod vašim ključevima i oslobađa se nakon 2.880 blokova.',
-    example: 'Prijavite se s 10 KRISTA kako biste se natjecali za otvorena PoW mjesta s jednakim nagradama.'
+    plainTitle: 'Stariji PoW-Lock Ulaz (Ukinut v2.3+)',
+    oneLiner: 'Povijesno zaključavanje od 10 KRISTA koje je KTIP-0016 zamijenio besplatnim sudjelovanjem za 0 KRISTA.',
+    detail: 'Zadržano samo za indeksiranje starijih transakcija; novi rudari koriste 0 KRISTA (registerminer pow) ili 250 KRISTA Coin-Lock.',
+    example: 'Polog od 10 KRISTA više nije potreban — započnite izravno s 0 KRISTA.'
   }),
   zerocoin_pow: Object.freeze({
-    plainTitle: 'Početno Rudarenje bez Salda (0 KRISTA)',
-    oneLiner: 'Pridružite se rudarenju s 0 KRISTA samo putem CPU snage za probno razdoblje od oko 2 sata (240 blokova).',
-    detail: 'Rezervira trajna otvorena mjesta kako bi novi korisnici izravno iz protokola zaradili prve KRISTA nagrade bez burze ili fauceta.',
-    example: 'Krenite s 0 KRISTA, prikupite prve nagrade i nadogradite na razinu od 10 KRISTA PoW-Lock.'
+    plainTitle: 'Besplatno Početno Rudarenje (0 KRISTA)',
+    oneLiner: 'Pridružite se s 0 KRISTA putem CPU snage za probno razdoblje od oko 2 sata (240 blokova, limit 150).',
+    detail: 'Rezervira 5 stalnih mjesta u 10-članom ADAM odboru kako bi novi korisnici zaradili KRISTA bez burze ili fauceta.',
+    example: 'Krenite s 0 KRISTA, prikupite nagrade i prijeđite na 250 KRISTA Coin-Lock.'
   }),
   pol: Object.freeze({
     plainTitle: 'Oročeni Množitelj Stakinga (do 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_HR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: 'Masternode aktivan 100.000 blokova dobiva množitelj 1,25x uz redovite MN nagrade.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Potpisno Vijeće Masternodeova (Konačnost)',
-    oneLiner: 'Rotirajuća skupina Masternodeova zajednički potpisuje svaki blok agregiranim BLS potpisima za nepovratnu konačnost.',
-    detail: 'Dinamički se skalira od 5 do 15 članova (3/5 do 8/15 BFT većina) i dijeli 10% neto nagrade bloka.',
+    plainTitle: 'Potpisno Vijeće Masternodeova (2/3+1 BFT Konačnost)',
+    oneLiner: 'Rotirajući kvorum Masternodeova supotpisuje svaki blok kompaktnim O(1) 99B BLS potpisom.',
+    detail: 'Dinamički se skalira od 5 do 15 članova (4/5 do 11/15 BFT većina) i dijeli do 35% neto nagrade (lag-1).',
     example: 'Kada blok dobije LLMQ potpis, napadač ga više ne može potajno poništiti ni reorganizirati.'
   }),
   adam: Object.freeze({
-    plainTitle: 'Suradnička Proizvodnja Blokova (11+1)',
-    oneLiner: 'Umjesto utrke u kojoj pobjednik uzima sve, 11 odabranih validatora + 1 koordinator zajedno stvaraju svaki blok.',
-    detail: 'Samo 11 odabranih mjesta rješava lagane više-algoritamske zadatke, sprječavajući ASIC monopol uz minimalnu potrošnju struje.',
-    example: 'Svakih 30 sekundi novo VRF sjeme mijenja odbor i jednako plaća svako riješeno mjesto.'
+    plainTitle: 'Suradnička Proizvodnja Blokova (KTIP-0016 5+5)',
+    oneLiner: 'Odvojene uloge: 10-člani rudarski odbor (5 Coin-Lock + 5 Besplatnih) surađuje s MN koordinatorima.',
+    detail: 'Samo 10 rudarskih mjesta rješava zadatke 17 algoritama, dok Masternodeovi upravljaju LLMQ konačnošću i koordinacijom.',
+    example: 'Svakih 30 sekundi novo VRF sjeme mijenja odbor 5+5 i jednako plaća svako riješeno mjesto.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Uravnotežena Raspodjela Nagrade Bloka',
-    oneLiner: 'Dijeli neto nagradu između Masternode infrastrukture (45%) i aktivnih validatora/proizvođača (55%).',
-    detail: 'Nakon 7% za Razvojnu riznicu, 35% ide pasivnom MN-u, 10% LLMQ potpisnicima, 15% proizvođaču (12% staker + 3% koordinator u PoS-u) te 40% jednako na 11 mjesta.',
-    example: 'Nezauzeti udjeli mjesta automatski se dijele 50% u spaljivanje i 50% u Razvojnu riznicu.'
+    plainTitle: 'Uravnoteženi Model D (45/35/20)',
+    oneLiner: 'Dijeli 93% neto fonda između Masternodeova (45%), ADAM rudara (35%+) i Proizvođača (20%) uz KTIP-0015.',
+    detail: 'Nakon 7% Riznice (epoha 240 blokova): 10% pasivnom MN-u, do 35% LLMQ (kad je M < 25 višak M/25 ide u ADAM), 35%+ na 10 mjesta i 20% proizvođaču (17% staker + 3% coord).',
+    example: 'Nezauzeti udjeli putem KTBRN idu 50% u spaljivanje i 50% u Riznicu.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Deklarativni Pametni Ugovori bez Gasa',
@@ -95,7 +95,7 @@ export const LOCALE_HR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'Vremensko Zaključavanje po Bloku ili Datumu',
     oneLiner: 'Pravilo protokola koje sprječava trošenje izlaza prije određene visine bloka ili vremena.',
     detail: 'Kada lanac dosegne ciljanu visinu bloka, sredstva automatski postaju dostupna uz vaš uobičajeni privatni ključ.',
-    example: 'Pokreće Coin-Lock, PoW-Lock i PoL staking množitelje.'
+    example: 'Pokreće Coin-Lock (250 KRISTA) i PoL staking množitelje.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Pojedinačni Nepotrošeni Dijelovi Novca',

@@ -232,6 +232,20 @@ export function buildP2shScript(scriptHash20: Uint8Array): Uint8Array {
   );
 }
 
+export function buildP2wpkhScript(pubkeyHash20: Uint8Array): Uint8Array {
+  if (pubkeyHash20.length !== 20) {
+    throw new Error('P2WPKH hash must be 20 bytes');
+  }
+  return concatBytes(new Uint8Array([OP.OP_0, 0x14]), pubkeyHash20);
+}
+
+export function buildP2wshScript(scriptHash32: Uint8Array): Uint8Array {
+  if (scriptHash32.length !== 32) {
+    throw new Error('P2WSH hash must be 32 bytes');
+  }
+  return concatBytes(new Uint8Array([OP.OP_0, 0x20]), scriptHash32);
+}
+
 export function buildTaprootScript(xOnlyPubkey32: Uint8Array): Uint8Array {
   if (xOnlyPubkey32.length !== 32) {
     throw new Error('Taproot x-only pubkey must be 32 bytes');
@@ -307,6 +321,16 @@ export function classifyScriptPubKey(script: Uint8Array): ClassifiedScript {
     script[22] === OP.OP_EQUAL
   ) {
     return { type: 'scripthash', hash: script.slice(2, 22) };
+  }
+
+  // Witness v0 P2WPKH: OP_0 0x14 <20B>
+  if (script.length === 22 && script[0] === OP.OP_0 && script[1] === 0x14) {
+    return { type: 'witness_v0_keyhash', hash: script.slice(2, 22) };
+  }
+
+  // Witness v0 P2WSH: OP_0 0x20 <32B>
+  if (script.length === 34 && script[0] === OP.OP_0 && script[1] === 0x20) {
+    return { type: 'witness_v0_scripthash', hash: script.slice(2, 34) };
   }
 
   // Witness v1 Taproot: OP_1 0x20 <32B>

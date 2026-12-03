@@ -9,6 +9,7 @@ Zero-native-dependency TypeScript SDK powering KristaTech (`KRISTA`) light walle
 
 - **Exact KRISTA Address & Script Support**:
   - 2-byte Base58Check P2PKH (`KT...` Mainnet, `kt...` Testnet/Regtest) and P2SH (`7...` / `8...`)
+  - BIP-173 Bech32 Native SegWit v0 (`kt1q...` / `tk1q...` / `ktrt1q...`, P2WPKH & P2WSH)
   - BIP-350 Bech32m Taproot (`kt1p...` / `tk1p...` / `ktrt1p...`, checksum constant `0x2bc830a3`)
   - `kristatech:` payment URI formatter & parser
 - **HD Wallets & Cold Imports**:

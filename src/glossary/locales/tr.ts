@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_TR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24 Saatlik Kilitli Doğrulayıcı Koltuğu',
-    oneLiner: '250 KRISTA bakiyenizi kendi cüzdanınızda 24 saat (2.880 blok) kilitleyerek madenci komitesinde öncelikli koltuk hakkı kazanırsınız.',
+    oneLiner: '250 KRISTA bakiyenizi kendi cüzdanınızda 24 saat (2.880 blok) kilitleyerek 5 Coin-Lock koltuğu için yarışırsınız.',
     detail: 'Coinleriniz başka bir yere gönderilmez; blokzincir kuralı (CLTV) süresi bitene kadar harcanmasını engeller. Süre dolduğunda ana paranız otomatik olarak tekrar kullanılabilir olur.',
-    example: '250 KRISTA kilitleyip komitede çözülen her koltuk için net blok ödülünün %3,636 payına ortak olursunuz.'
+    example: '250 KRISTA kilitleyip 10 koltuklu ADAM komitesinde net ödülün %35+ havuzundan (koltuk başı %3,50+ denge payı) pay alırsınız.'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Düşük Teminatlı Madencilik Girişi',
-    oneLiner: '10 KRISTA kilitleyerek ve kısa bir CPU bulmacası çözerek açık madencilik havuzuna katılmanızı sağlar.',
-    detail: 'Büyük teminat gerektirmeden spam engelli madencilik yapmak için tasarlanmıştır. Kilit süresi (2.880 blok) sonunda 10 KRISTA tamamen serbest kalır.',
-    example: 'Cüzdanınızda 10 KRISTA varsa madenci havuzunda öncelikli açık koltuklara girebilirsiniz.'
+    plainTitle: 'Eski PoW-Lock Girişi (v2.3+ Emekli)',
+    oneLiner: 'KTIP-0016 ile kaldırılan ve yerini teminatsız 0 KRISTA Ücretsiz Katılım madenciliğine bırakan eski 10 KRISTA kilididir.',
+    detail: 'Yalnızca geçmiş bloklardaki eski işlemleri sınıflandırmak için tanınır; yeni madenciler 0 KRISTA (registerminer pow) veya 250 KRISTA Coin-Lock kullanır.',
+    example: 'Artık 10 KRISTA kilitlemek gerekmez; doğrudan 0 KRISTA ile madenciliğe başlayabilirsiniz.'
   }),
   zerocoin_pow: Object.freeze({
-    plainTitle: 'Ücretsiz Başlangıç Madenciliği',
-    oneLiner: 'Hiç KRISTA bakiyeniz yokken sadece işlemci gücüyle yaklaşık 2 saatlik (240 blok) deneme koltuğuna girmenizi sağlar.',
-    detail: 'Yeni gelen kullanıcıların borsa veya musluk beklemeden ağa katılıp ilk KRISTA ödüllerini kazanması için ayrılmış kalıcı açık giriş koltuğudur.',
-    example: '0 KRISTA ile kayıt olup ilk ödüllerinizi biriktirdikten sonra 10 KRISTA PoW-Lock seviyesine çıkabilirsiniz.'
+    plainTitle: 'Ücretsiz Başlangıç Madenciliği (0 KRISTA)',
+    oneLiner: 'Hiç KRISTA bakiyeniz yokken CPU gücüyle yaklaşık 2 saatlik (240 blok) deneme koltuğuna (150 kişi kapasite) girersiniz.',
+    detail: '10 koltuklu ADAM komitesinde 5 kalıcı ücretsiz koltuk ayırarak yeni kullanıcıların borsa veya musluk beklemeden doğrudan ödül kazanmasını sağlar.',
+    example: '0 KRISTA (registerminer pow) ile kayıt olup ödül biriktirdikten sonra 250 KRISTA Coin-Lock seviyesine geçebilirsiniz.'
   }),
   pol: Object.freeze({
     plainTitle: 'Vadeli Kilitleme Ödül Çarpanı (3x’e kadar)',
@@ -38,22 +38,22 @@ export const LOCALE_TR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: '100.000 blok boyunca kesintisiz aktif kalan bir Masternode teminatı PoS’ta 1.25x ağırlık alır.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Masternode Onay Kurulu (Blok Kesinliği)',
-    oneLiner: 'Seçilen bir grup Masternode’un her bloğu topluca BLS imzasıyla onaylayarak geri döndürülemez kesinlik sağlamasıdır.',
-    detail: 'Ağdaki aktif Masternode sayısına göre 5 ila 15 üyeden oluşur (3/5, 5/9, 6/11 veya 8/15 çoğunluk). İmzacı üyeler net blok ödülünün %10’unu paylaşır.',
+    plainTitle: 'Masternode Onay Kurulu (2/3+1 BFT Kesinliği)',
+    oneLiner: 'Seçilen Masternode grubunun her bloğu O(1) 99 bayt kompakt BLS imzasıyla onaylayarak kesinlik sağlamasıdır.',
+    detail: 'Aktif Masternode sayısına göre 5 ila 15 üyeden oluşur (4/5’ten 11/15’e BFT çoğunluk). İmzacı üyeler 1-blok gecikmeli olarak net ödülün %35’ine kadarını paylaşır.',
     example: 'Bir blok LLMQ imzası aldığında ağda çifte harcama veya gizli zincir çatalı riski ortadan kalkar.'
   }),
   adam: Object.freeze({
-    plainTitle: 'İşbirlikçi Blok Üretim Sistemi (11+1)',
-    oneLiner: 'Tek bir madencinin yarışı kazanması yerine, her blokta rastgele seçilen 11 doğrulayıcı + 1 koordinatörün birlikte blok üretmesidir.',
-    detail: 'Herkesin elektrik yarıştırması yerine sadece seçilen 11 koltuk hafif çok-algoritmalı bulmaca çözer; bu sayede hem ASIC tekelleşmesi önlenir hem enerji tüketimi çok düşük kalır.',
-    example: 'Her 30 saniyede bir yeni komite seçilir ve çözen her koltuk eşit pay alır.'
+    plainTitle: 'İşbirlikçi Blok Üretimi (KTIP-0016 5+5)',
+    oneLiner: 'Rol ayrımıyla 10-koltuklu madenci komitesi (5 Coin-Lock + 5 Ücretsiz) ile Masternode koordinatörünü eşleştiren konsensüs sistemidir.',
+    detail: 'Yalnızca seçilen 10 madenci koltuğu hafif 17-algoritmalı bulmaca çözerken, Masternode’lar LLMQ kesinliği ve koordinatörlük görevini ayrı yürütür.',
+    example: 'Her 30 saniyede bir yeni VRF tohumuyla 5+5 madenci komitesi yenilenir ve çözülen her koltuk eşit pay alır.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Adil Blok Ödülü Paylaşım Modeli',
-    oneLiner: 'Blok ödülünü Masternode (%45) ve aktif doğrulayıcı/üreticiler (%55) arasında dengeli biçimde paylaştıran ekonomi kuralıdır.',
-    detail: '%7 Geliştirici Hazinesi düşüldükten sonra net ödülün %35’i Pasif MN’ye, %10’u LLMQ imzacılarına, %15’i Blok Üreticisine (PoS’ta %12 Staker + %3 Koordinatör) ve %40’ı 11 komite koltuğuna eşit bölünür.',
-    example: 'Çözülemeyen veya boş kalan koltuk payları otomatik olarak %50 Yakım + %50 Hazine’ye aktarılır.'
+    plainTitle: 'Dengeli Model D Dağılımı (%45/%35/%20)',
+    oneLiner: 'Net %93 blok ödülünü Masternode (%45), ADAM madencileri (%35+) ve Blok Üreticisi (%20) arasında KTIP-0015 rewarddb ile paylaştırır.',
+    detail: '%7 Geliştirici Hazinesi (240 blok epoch) sonrası net havuzda %10 Pasif MN, %35’e kadar LLMQ (M < 25 iken M/25 kademeli geçiş fazlası ADAM’a aktarılır), %35+ 10 ADAM koltuğu ve %20 Üretici (%17 Staker + %3 Koordinatör) alır.',
+    example: 'Sahipsiz koltuk payları OP_RETURN KTBRN ile otomatik %50 Yakım + %50 Hazine’ye aktarılır.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Kodsuz, Güvenli Akıllı Kontratlar',
@@ -95,7 +95,7 @@ export const LOCALE_TR: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'Zaman / Blok Kilidi',
     oneLiner: 'Bir bakiyenin belirlenen blok yüksekliğine veya tarihe kadar harcanmasını blokzincir düzeyinde kilitleyen güvenlik kuralıdır.',
     detail: 'Kilit süresi dolmadan hiç kimse (anahtar sahibi dahil) o çıktıyı harcayamaz; süre dolunca otomatik harcanabilir hale gelir.',
-    example: 'Coin-Lock (250 KRISTA), PoW-Lock (10 KRISTA) ve PoL vadeli kilitlemeler bu kuralı kullanır.'
+    example: 'Coin-Lock (250 KRISTA) ve PoL vadeli kilitlemeler bu kuralı kullanır.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Cüzdandaki Madeni Para Parçaları',

@@ -1,9 +1,11 @@
 import { secp256k1 } from '@noble/curves/secp256k1.js';
-import { base58, bech32m } from '@scure/base';
+import { base58, bech32, bech32m } from '@scure/base';
 import { NETWORKS, getNetwork } from './networks.js';
 import {
   buildP2pkhScript,
   buildP2shScript,
+  buildP2wpkhScript,
+  buildP2wshScript,
   buildTaprootScript,
   classifyScriptPubKey
 } from './script.js';
@@ -67,6 +69,40 @@ export function scriptHashToAddress(
   return encodeBase58Check(concatBytes(net.scriptPrefix, scriptHash20));
 }
 
+export function pubkeyHashToSegwitAddress(
+  pubkeyHash20: Uint8Array,
+  network: NetworkId | NetworkParams = 'mainnet'
+): string {
+  if (pubkeyHash20.length !== 20) {
+    throw new Error('P2WPKH hash must be 20 bytes');
+  }
+  const net = getNetwork(network);
+  const words = [0, ...bech32.toWords(pubkeyHash20)];
+  return bech32.encode(net.bech32Hrp, words);
+}
+
+export function pubkeyToP2wpkhAddress(
+  pubkey: Uint8Array,
+  network: NetworkId | NetworkParams = 'mainnet'
+): string {
+  if (pubkey.length !== 33 && pubkey.length !== 65) {
+    throw new Error('ECDSA public key must be 33 or 65 bytes');
+  }
+  return pubkeyHashToSegwitAddress(hash160(pubkey), network);
+}
+
+export function scriptHashToSegwitAddress(
+  scriptHash32: Uint8Array,
+  network: NetworkId | NetworkParams = 'mainnet'
+): string {
+  if (scriptHash32.length !== 32) {
+    throw new Error('P2WSH script hash must be 32 bytes');
+  }
+  const net = getNetwork(network);
+  const words = [0, ...bech32.toWords(scriptHash32)];
+  return bech32.encode(net.bech32Hrp, words);
+}
+
 export function xOnlyPubkeyToTaprootAddress(
   xOnlyPubkey32: Uint8Array,
   network: NetworkId | NetworkParams = 'mainnet'
@@ -120,9 +156,41 @@ function tryDecodeForNetwork(address: string, net: NetworkParams): DecodedAddres
     // Fall through to Bech32m
   }
 
-  // 2. Try BIP-350 Bech32m Taproot (witness v1, 32-byte x-only pubkey)
+  // 2. Try BIP-173 Bech32 Native SegWit v0 (20-byte P2WPKH or 32-byte P2WSH)
   try {
-    const decoded = bech32m.decode(address);
+    const decoded = bech32.decode(address as `${string}1${string}`);
+    if (decoded.prefix.toLowerCase() === net.bech32Hrp && decoded.words.length > 0 && decoded.words[0] === 0) {
+      const program = bech32.fromWords(decoded.words.slice(1));
+      if (program.length === 20) {
+        const scriptPubKey = buildP2wpkhScript(program);
+        return {
+          address: address.toLowerCase(),
+          network: net.id,
+          type: 'p2wpkh',
+          hash: program,
+          scriptPubKey,
+          scripthash: scriptToScripthash(scriptPubKey)
+        };
+      }
+      if (program.length === 32) {
+        const scriptPubKey = buildP2wshScript(program);
+        return {
+          address: address.toLowerCase(),
+          network: net.id,
+          type: 'p2wsh',
+          hash: program,
+          scriptPubKey,
+          scripthash: scriptToScripthash(scriptPubKey)
+        };
+      }
+    }
+  } catch {
+    // Fall through to Bech32m
+  }
+
+  // 3. Try BIP-350 Bech32m Taproot (witness v1, 32-byte x-only pubkey)
+  try {
+    const decoded = bech32m.decode(address as `${string}1${string}`);
     if (decoded.prefix.toLowerCase() === net.bech32Hrp && decoded.words.length > 0 && decoded.words[0] === 1) {
       const program = bech32m.fromWords(decoded.words.slice(1));
       if (program.length === 32) {
@@ -203,6 +271,10 @@ export function scriptPubKeyToAddress(
       return classified.hash ? pubkeyHashToAddress(classified.hash, net) : null;
     case 'scripthash':
       return classified.hash ? scriptHashToAddress(classified.hash, net) : null;
+    case 'witness_v0_keyhash':
+      return classified.hash ? pubkeyHashToSegwitAddress(classified.hash, net) : null;
+    case 'witness_v0_scripthash':
+      return classified.hash ? scriptHashToSegwitAddress(classified.hash, net) : null;
     case 'witness_v1_taproot':
       return classified.xOnlyPubkey ? xOnlyPubkeyToTaprootAddress(classified.xOnlyPubkey, net) : null;
     default:

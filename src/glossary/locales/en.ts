@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_EN: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24-Hour Locked Validator Seat',
-    oneLiner: 'Lock 250 KRISTA in your own wallet for 24 hours (2,880 blocks) to qualify for a dedicated validator committee seat.',
+    oneLiner: 'Lock 250 KRISTA in your own wallet for 24 hours (2,880 blocks) to compete for one of 5 dedicated Coin-Lock seats.',
     detail: 'Your coins never leave your private keys; an on-chain timelock holds them safely until the target block height, after which they unlock automatically.',
-    example: 'Lock 250 KRISTA to compete for the dedicated Coin-Lock committee seat earning an equal share of the 40% committee reward.'
+    example: 'Lock 250 KRISTA to compete for the 5 Coin-Lock seats inside the 10-seat ADAM committee sharing 35%+ of net rewards.'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Low-Collateral Mining Entry',
-    oneLiner: 'Lock 10 KRISTA and solve a quick CPU puzzle to enter the Open PoW validator track.',
-    detail: 'Designed to prevent Sybil spam without requiring Masternode capital. Your 10 KRISTA remains under your own keys and unlocks after 2,880 blocks.',
-    example: 'Register with 10 KRISTA to compete for the Open PoW seats with equal per-seat rewards.'
+    plainTitle: 'Legacy PoW-Lock Entry (Retired in v2.3+)',
+    oneLiner: 'Historical 10 KRISTA mining lock retired by KTIP-0016 in favor of collateral-free Free Entry mining.',
+    detail: 'Kept only for indexing legacy transactions; new miners use 0 KRISTA Free Entry (registerminer pow) or 250 KRISTA Coin-Lock.',
+    example: 'No 10 KRISTA deposit is needed anymore—start mining directly with 0 KRISTA.'
   }),
   zerocoin_pow: Object.freeze({
-    plainTitle: 'Zero-Balance Starter Mining',
-    oneLiner: 'Join mining with 0 KRISTA by solving a CPU puzzle for a ~2-hour (240-block) open-entry lease.',
-    detail: 'Reserves a permanent open-entry slot so newcomers can earn their first KRISTA directly from the protocol without an exchange or faucet.',
-    example: 'Start with 0 KRISTA, accumulate rewards, and upgrade to a 10 KRISTA PoW-Lock seat.'
+    plainTitle: 'Free Entry Starter Mining (0 KRISTA)',
+    oneLiner: 'Join mining with 0 KRISTA by solving a CPU puzzle for a ~2-hour (240-block) open-entry lease (150-miner cap).',
+    detail: 'Reserves 5 permanent seats in the 10-seat ADAM committee so newcomers can earn KRISTA directly from the protocol without an exchange or faucet.',
+    example: 'Start with 0 KRISTA via registerminer pow, accumulate rewards, and step up to a 250 KRISTA Coin-Lock seat.'
   }),
   pol: Object.freeze({
     plainTitle: 'Time-Locked Staking Multiplier (Up to 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_EN: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: 'A Masternode active for 100,000 blocks earns a 1.25x weight multiplier alongside its MN rewards.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Masternode Signing Council (Block Finality)',
-    oneLiner: 'A rotating group of Masternodes that co-sign each block using aggregated BLS signatures to lock finality.',
-    detail: 'Scales dynamically from 5 to 15 members (3-of-5 up to 8-of-15 BFT majority) and shares 10% of the net block reward for active signing.',
+    plainTitle: 'Masternode Signing Council (2/3+1 BFT Finality)',
+    oneLiner: 'A rotating Masternode quorum co-signs each block with O(1) 99-byte compact BLS signatures for irreversible finality.',
+    detail: 'Scales dynamically from 5 to 15 members (4/5 up to 11/15 BFT majority) and shares up to 35% of the net block reward via lag-1 signing.',
     example: 'Once signed by the LLMQ quorum, a block cannot be silently reorganized by an attacker.'
   }),
   adam: Object.freeze({
-    plainTitle: 'Cooperative Block Production (11+1)',
-    oneLiner: 'Instead of winner-takes-all mining races, 11 elected validators and 1 coordinator cooperate to seal each block.',
-    detail: 'Only the 11 selected committee seats solve lightweight multi-algorithm puzzles, preventing ASIC centralization while keeping power usage minimal.',
-    example: 'Every 30 seconds a fresh VRF seed rotates the committee and pays every solved seat equally.'
+    plainTitle: 'Cooperative Block Production (KTIP-0016 5+5)',
+    oneLiner: 'Role-separated cooperative consensus pairing a 10-seat miner committee (5 Coin-Lock + 5 Free Entry) with MN coordinators.',
+    detail: 'Only the 10 selected miner seats solve lightweight 17-algorithm puzzles while Masternodes handle LLMQ finality and block coordination separately.',
+    example: 'Every 30 seconds a fresh VRF seed rotates the 5+5 miner committee and pays all solved seats equally.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Balanced Block Reward Distribution',
-    oneLiner: 'Splits net block rewards across Masternode infrastructure (45%) and active block validators/producers (55%).',
-    detail: 'After the 7% Developer Treasury, 35% goes to a passive MN, 10% to LLMQ signers, 15% to the producer (12% staker + 3% coordinator in PoS), and 40% equally across all 11 validator seats.',
-    example: 'Any unclaimed seat reward is split 50% automatic protocol burn and 50% Developer Treasury.'
+    plainTitle: 'Balanced Model D Distribution (45/35/20)',
+    oneLiner: 'Splits the 93% net pool across Masternodes (45%), ADAM miners (35%+), and Block Producers (20%) with KTIP-0015 rewarddb.',
+    detail: 'After 7% Developer Treasury (240-block epoch), 10% goes to a passive MN, up to 35% to LLMQ signers (M < 25 M/25 ramp-in shifting surplus to ADAM), 35%+ to 10 ADAM seats, and 20% to the producer (17% staker + 3% coordinator in PoS).',
+    example: 'Unclaimed seat shares split 50% automatic protocol burn (KTBRN) and 50% Developer Treasury.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Declarative, Gasless Smart Contracts',
@@ -95,7 +95,7 @@ export const LOCALE_EN: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'On-Chain Block/Time Lock',
     oneLiner: 'Protocol-enforced timelock preventing an output from being spent before a chosen block height or timestamp.',
     detail: 'Once the target block height is reached, the output becomes spendable automatically using your normal private key.',
-    example: 'Powers Coin-Lock, PoW-Lock, and PoL staking multipliers.'
+    example: 'Powers Coin-Lock (250 KRISTA) and PoL staking multipliers.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Unspent Coin Pieces in Your Wallet',

@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_SV: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24-timmars Låst Validatorplats',
-    oneLiner: 'Lås 250 KRISTA i din egen plånbok i 24 timmar (2 880 block) för att kvalificera dig för en dedikerad validatorplats.',
+    oneLiner: 'Lås 250 KRISTA i din plånbok i 24 timmar (2 880 block) för att tävla om en av 5 Coin-Lock-platser.',
     detail: 'Dina mynt lämnar aldrig dina privata nycklar; ett tidslås på blockkedjan (CLTV) förhindrar uttag till målblocket och låser upp dem automatiskt därefter.',
-    example: 'Lås 250 KRISTA för att tävla om Coin-Lock-platsen och få en lika stor andel av kommittébelöningen.'
+    example: 'Lås 250 KRISTA för att tävla om 5 Coin-Lock-platser i 10-platskommittén ADAM (35%+).'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Mining-inträde med Låg Säkerhet',
-    oneLiner: 'Lås 10 KRISTA och lös ett lätt CPU-pussel för att delta i det öppna PoW-validatorspåret.',
-    detail: 'Utformat för att stoppa Sybil-spam utan krav på Masternode-kapital. Dina 10 KRISTA förblir under dina nycklar och frigörs efter 2 880 block.',
-    example: 'Registrera 10 KRISTA för att tävla om öppna PoW-platser med lika belöning per plats.'
+    plainTitle: 'Äldre PoW-Lock-inträde (Avvecklat v2.3+)',
+    oneLiner: 'Historisk 10 KRISTA-låsning som ersatts av KTIP-0016 med avgiftsfritt 0 KRISTA-inträde.',
+    detail: 'Behålls enbart för indexering av äldre transaktioner; nya miners använder 0 KRISTA (registerminer pow) eller 250 KRISTA Coin-Lock.',
+    example: 'Ingen deposition på 10 KRISTA behövs längre — börja direkt med 0 KRISTA.'
   }),
   zerocoin_pow: Object.freeze({
     plainTitle: 'Gratis Startmining (0 KRISTA)',
-    oneLiner: 'Gå med i mining med 0 KRISTA genom CPU-beräkning för en ~2 timmars (240 block) provplats.',
-    detail: 'Reserverar permanenta öppna platser så att nya användare kan tjäna sina första KRISTA direkt från protokollet utan börs eller faucet.',
-    example: 'Börja med 0 KRISTA, samla belöningar och uppgradera sedan till 10 KRISTA PoW-Lock.'
+    oneLiner: 'Gå med i mining med 0 KRISTA via CPU-beräkning för en ~2 timmars (240 block, max 150) provplats.',
+    detail: 'Reserverar 5 permanenta platser i 10-platskommittén ADAM så att nya användare tjänar KRISTA utan börs eller faucet.',
+    example: 'Börja med 0 KRISTA, samla belöningar och gå sedan vidare till 250 KRISTA Coin-Lock.'
   }),
   pol: Object.freeze({
     plainTitle: 'Tidslåst Staking-multiplikator (upp till 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_SV: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: 'En Masternode aktiv i 100 000 block får en 1,25x viktmultiplikator utöver sina MN-intäkter.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Masternode Signeringsråd (Blockfinalitet)',
-    oneLiner: 'En roterande grupp Masternoder medsignerar varje block med aggregerade BLS-signaturer för oåterkallelig finalitet.',
-    detail: 'Skalar dynamiskt mellan 5 och 15 medlemmar (3/5 till 8/15 BFT-majoritet) och delar 10% av nettovelöningen.',
+    plainTitle: 'Masternode Signeringsråd (2/3+1 BFT-Finalitet)',
+    oneLiner: 'Ett roterande Masternode-quorum medsignerar varje block med kompakt O(1) 99B BLS-signatur.',
+    detail: 'Skalar dynamiskt mellan 5 och 15 medlemmar (4/5 till 11/15 BFT-majoritet) och delar upp till 35% av nettovelöningen (lag-1).',
     example: 'När ett block har fått LLMQ-signatur kan en angripare inte omorganisera kedjan i tysthet.'
   }),
   adam: Object.freeze({
-    plainTitle: 'Kooperativ Blockproduktion (11+1)',
-    oneLiner: 'I stället för vinnaren-tar-allt-kapplöpningar skapar 11 valda validatorer + 1 koordinator varje block tillsammans.',
-    detail: 'Endast de 11 valda kommittéplatserna löser lätta multialgoritmpussel, vilket hindrar ASIC-monopol och sparar energi.',
-    example: 'Var 30:e sekund roterar ett nytt VRF-frö kommittén och betalar lika till varje löst plats.'
+    plainTitle: 'Kooperativ Blockproduktion (KTIP-0016 5+5)',
+    oneLiner: 'Strikt rollseparation: en 10-plats minerkommitté (5 Coin-Lock + 5 Gratis) samverkar med MN-koordinatorer.',
+    detail: 'Endast de 10 miningsplatserna löser 17-algoritmpussel medan Masternoder sköter LLMQ-finalitet och samordning.',
+    example: 'Var 30:e sekund roterar ett VRF-frö 5+5-kommittén och betalar lika till varje löst plats.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Balanserad Belöningsfördelning',
-    oneLiner: 'Fördelar nettobelöningen mellan Masternode-infrastruktur (45%) och aktiva validatorer/producenter (55%).',
-    detail: 'Efter 7% Utvecklarkassa går 35% till passiv MN, 10% till LLMQ-signaturer, 15% till producenten (12% staker + 3% koordinator i PoS) och 40% lika över 11 platser.',
-    example: 'Olösta platsandelar delas automatiskt 50% till protokollbränning och 50% till Utvecklarkassan.'
+    plainTitle: 'Balanserad Model D-Fördelning (45/35/20)',
+    oneLiner: 'Fördelar 93%-nettopoolen mellan Masternoder (45%), ADAM-miners (35%+) och Producenter (20%) med KTIP-0015.',
+    detail: 'Efter 7% Utvecklarkassa (240-block epok): 10% passiv MN, upp till 35% LLMQ (vid M < 25 flyttas M/25-överskott till ADAM), 35%+ till 10 platser och 20% producent (17% staker + 3% coord).',
+    example: 'Olösta platsandelar delas via KTBRN 50% till bränning och 50% till Utvecklarkassan.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Deklarativa Smarta Kontrakt utan Gas',
@@ -95,7 +95,7 @@ export const LOCALE_SV: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'On-Chain Block-/Tidslås',
     oneLiner: 'Protokollregel som hindrar att ett saldo spenderas före vald blockhöjd eller tidpunkt.',
     detail: 'Så snart målblockhöjden nås blir saldot automatiskt spenderbart med din vanliga privata nyckel.',
-    example: 'Driver Coin-Lock, PoW-Lock och PoL-stakingmultiplikatorer.'
+    example: 'Driver Coin-Lock (250 KRISTA) och PoL-stakingmultiplikatorer.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Individuella Ospenderade Myntdelar',

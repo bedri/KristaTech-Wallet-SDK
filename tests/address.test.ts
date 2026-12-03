@@ -12,13 +12,16 @@ import {
   isValidAddress,
   parsePaymentUri,
   pubkeyHashToAddress,
+  pubkeyHashToSegwitAddress,
   pubkeyToP2pkhAddress,
+  pubkeyToP2wpkhAddress,
   scriptHashToAddress,
+  scriptHashToSegwitAddress,
   scriptPubKeyToAddress,
   xOnlyPubkeyToTaprootAddress
 } from '../dist/index.js';
 import { secp256k1 } from '@noble/curves/secp256k1.js';
-import { bytesToHex, hash160, hexToBytes } from '../dist/index.js';
+import { bytesToHex, hash160, hexToBytes, sha256 } from '../dist/index.js';
 
 describe('Address, WIF & Payment URI codecs', () => {
   it('decodes canonical KRISTA mainnet burn and treasury addresses', () => {
@@ -73,6 +76,29 @@ describe('Address, WIF & Payment URI codecs', () => {
     assert.equal(decodeAddress(tkTap, 'testnet').type, 'p2tr');
     assert.equal(decodeAddress(rtTap, 'regtest').type, 'p2tr');
     assert.equal(bytesToHex(addressToScriptPubKey(ktTap, 'mainnet')), '5120' + bytesToHex(xOnly));
+
+    // BIP-173 Native SegWit v0 (P2WPKH & P2WSH)
+    const ktSegwit = pubkeyToP2wpkhAddress(pk, 'mainnet');
+    const tkSegwit = pubkeyToP2wpkhAddress(pk, 'testnet');
+    const rtSegwit = pubkeyToP2wpkhAddress(pk, 'regtest');
+    assert.ok(ktSegwit.startsWith('kt1q'));
+    assert.ok(tkSegwit.startsWith('tk1q'));
+    assert.ok(rtSegwit.startsWith('ktrt1q'));
+    assert.equal(ktSegwit.length, 42);
+    assert.equal(pubkeyHashToSegwitAddress(pkh, 'mainnet'), ktSegwit);
+    assert.equal(decodeAddress(ktSegwit, 'mainnet').type, 'p2wpkh');
+    assert.equal(decodeAddress(tkSegwit, 'testnet').type, 'p2wpkh');
+    assert.equal(decodeAddress(rtSegwit, 'regtest').type, 'p2wpkh');
+    assert.equal(bytesToHex(addressToScriptPubKey(ktSegwit, 'mainnet')), '0014' + bytesToHex(pkh));
+    assert.equal(scriptPubKeyToAddress(addressToScriptPubKey(ktSegwit, 'mainnet'), 'mainnet'), ktSegwit);
+
+    const wshHash = sha256(pk);
+    const ktWsh = scriptHashToSegwitAddress(wshHash, 'mainnet');
+    assert.ok(ktWsh.startsWith('kt1q'));
+    assert.equal(ktWsh.length, 62);
+    assert.equal(decodeAddress(ktWsh, 'mainnet').type, 'p2wsh');
+    assert.equal(bytesToHex(addressToScriptPubKey(ktWsh, 'mainnet')), '0020' + bytesToHex(wshHash));
+    assert.equal(scriptPubKeyToAddress(addressToScriptPubKey(ktWsh, 'mainnet'), 'mainnet'), ktWsh);
   });
 
   it('rejects tampered checksums and wrong networks', () => {
@@ -86,6 +112,11 @@ describe('Address, WIF & Payment URI codecs', () => {
     const badTap = ktTap.slice(0, -1) + (ktTap.endsWith('q') ? 'p' : 'q');
     assert.equal(isValidAddress(badTap), false);
     assert.equal(isValidAddress(ktTap, 'testnet'), false);
+
+    const ktSegwit = pubkeyToP2wpkhAddress(secp256k1.getPublicKey(sk, true), 'mainnet');
+    const badSegwit = ktSegwit.slice(0, -1) + (ktSegwit.endsWith('q') ? 'p' : 'q');
+    assert.equal(isValidAddress(badSegwit), false);
+    assert.equal(isValidAddress(ktSegwit, 'testnet'), false);
   });
 
   it('encodes and decodes compressed and uncompressed WIF keys', () => {

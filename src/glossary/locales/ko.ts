@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_KO: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24시간 잠금 검증자 좌석',
-    oneLiner: '내 지갑에 250 KRISTA를 24시간(2,880블록) 잠가 전용 검증 위원회 좌석 자격을 얻습니다.',
+    oneLiner: '내 지갑에 250 KRISTA를 24시간(2,880블록) 잠가 5개 Coin-Lock 좌석에 참여합니다.',
     detail: '코인은 개인키를 절대 벗어나지 않으며, 온체인 시간잠금(CLTV)이 목표 블록 높이까지 지출을 막은 뒤 만료 시 자동 해제합니다.',
-    example: '250 KRISTA를 잠가 Coin-Lock 위원회 좌석을 경쟁하고 위원회 보상 40%를 균등 분배받습니다.'
+    example: '250 KRISTA를 잠가 10좌석 ADAM 위원회 내 5개 Coin-Lock 좌석(순보상 35%+)에 참여합니다.'
   }),
   pow_lock: Object.freeze({
-    plainTitle: '저담보 채굴 참여 트랙',
-    oneLiner: '10 KRISTA를 잠그고 짧은 CPU 퍼즐을 풀어 개방형 PoW 검증자 트랙에 참여할 수 있습니다.',
-    detail: '마스터노드 자본 없이도 시빌 스팸을 막도록 설계되었습니다. 10 KRISTA는 본인 키 아래 유지되며 2,880블록 후 자동 해제됩니다.',
-    example: '10 KRISTA로 등록하여 좌석당 균등 보상을 받는 개방형 PoW 좌석에 참여하세요.'
+    plainTitle: '구형 PoW-Lock 트랙 (v2.3+ 종료)',
+    oneLiner: 'KTIP-0016에서 무담보 0 KRISTA 무료 참여로 대체되어 종료된 과거 10 KRISTA 잠금 방식입니다.',
+    detail: '과거 트랜잭션 분류용으로만 유지되며, 신규 채굴자는 0 KRISTA(registerminer pow) 또는 250 KRISTA Coin-Lock을 사용합니다.',
+    example: '더 이상 10 KRISTA 예치가 필요 없으며 바로 0 KRISTA로 시작할 수 있습니다.'
   }),
   zerocoin_pow: Object.freeze({
-    plainTitle: '무잔고 스타터 채굴 (0 KRISTA)',
-    oneLiner: 'KRISTA 잔액이 없어도 CPU 연산만으로 약 2시간(240블록) 체험형 좌석에 참여할 수 있습니다.',
-    detail: '신규 사용자가 거래소나 수도꼭지 없이 프로토콜에서 직접 첫 KRISTA를 얻을 수 있도록 상시 개방 입구를 제공합니다.',
-    example: '0 KRISTA로 시작해 첫 보상을 모은 뒤 10 KRISTA PoW-Lock 좌석으로 승격할 수 있습니다.'
+    plainTitle: '무료 스타터 채굴 (0 KRISTA)',
+    oneLiner: 'KRISTA 없이 CPU 연산만으로 약 2시간(240블록·상한 150명) 무료 좌석에 참여할 수 있습니다.',
+    detail: '10좌석 ADAM 위원회에 상시 5개 무료 좌석을 배정해 신규 사용자가 거래소 없이 첫 보상을 얻도록 돕습니다.',
+    example: '0 KRISTA로 시작해 보상을 모은 뒤 250 KRISTA Coin-Lock 좌석으로 올라갈 수 있습니다.'
   }),
   pol: Object.freeze({
     plainTitle: '기간 잠금 스테이킹 배수 (최대 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_KO: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: '100,000블록 연속 가동한 마스터노드는 MN 보상과 함께 1.25x 스테이킹 배수를 받습니다.'
   }),
   llmq: Object.freeze({
-    plainTitle: '마스터노드 서명 위원회 (블록 확정성)',
-    oneLiner: '순환 선정된 마스터노드 그룹이 집계 BLS 서명으로 각 블록에 공동 서명하여 되돌릴 수 없는 확정성을 보장합니다.',
-    detail: '활성 MN 수에 따라 5~15명(3/5~8/15 BFT 다수결)으로 동적 확장되며 순 블록 보상의 10%를 나눕니다.',
+    plainTitle: '마스터노드 서명 위원회 (2/3+1 BFT 확정성)',
+    oneLiner: '순환 마스터노드 정족수가 O(1) 99바이트 압축 BLS 서명으로 각 블록에 최종 확정성을 부여합니다.',
+    detail: '활성 MN 수에 따라 5~15명(4/5~11/15 BFT 다수결)으로 확장되며 1블록 지연으로 순 보상의 최대 35%를 나눕니다.',
     example: '블록이 LLMQ 쿼럼 서명을 받으면 공격자가 은밀히 체인을 재구성하거나 이중 지불할 수 없습니다.'
   }),
   adam: Object.freeze({
-    plainTitle: '11+1 협력적 블록 생성 시스템',
-    oneLiner: '승자 독식 경쟁 대신 매 블록 선정된 11명의 검증자와 1명의 코디네이터가 협력하여 블록을 생성합니다.',
-    detail: '선정된 11개 좌석만 경량 다중 알고리즘 퍼즐을 풀므로 ASIC 독점을 막고 전력 소비를 최소화합니다.',
-    example: '30초마다 새 VRF 시드로 위원회가 교체되며 해결한 모든 좌석이 균등 보상을 받습니다.'
+    plainTitle: 'KTIP-0016 5+5 협력 블록 생성',
+    oneLiner: '역할 분리를 통해 10좌석 채굴 위원회(5 Coin-Lock + 5 무료)와 MN 코디네이터가 협력합니다.',
+    detail: '선정된 10개 채굴 좌석만 17개 알고리즘 퍼즐을 풀고, 마스터노드는 LLMQ 확정성과 조정을 전담합니다.',
+    example: '30초마다 새 VRF 시드로 5+5 위원회가 교체되며 해결한 모든 좌석이 균등 보상을 받습니다.'
   }),
   model_d: Object.freeze({
-    plainTitle: '균형 잡힌 블록 보상 분배 모델',
-    oneLiner: '순 블록 보상을 마스터노드 인프라(45%)와 활성 검증자/생성자(55%) 사이에 균형 있게 배분합니다.',
-    detail: '7% 개발자 재무부 공제 후 순 보상의 35%는 패시브 MN, 10%는 LLMQ 서명자, 15%는 생성자(PoS 시 스테이커 12%+코디네이터 3%), 40%는 11개 좌석에 균등 분배됩니다.',
-    example: '미해결되거나 비어 있는 좌석 보상은 자동으로 50% 프로토콜 소각 + 50% 개발자 재무부로 배분됩니다.'
+    plainTitle: '균형 Model D 보상 분배 (45/35/20)',
+    oneLiner: 'KTIP-0015로 순 보상 93%를 마스터노드(45%), ADAM 채굴자(35%+), 생성자(20%)에 분배합니다.',
+    detail: '7% 재무부(240블록 주기) 후 패시브 MN 10%, LLMQ 최대 35%(M<25 시 M/25 잉여분은 ADAM 귀속), 10좌석 35%+, 생성자 20%(PoS 17%+3%).',
+    example: '빈 좌석 보상은 KTBRN을 통해 자동으로 50% 소각 + 50% 재무부로 배분됩니다.'
   }),
   mescal: Object.freeze({
     plainTitle: '가스비 없는 선언형 스마트 컨트랙트',
@@ -95,7 +95,7 @@ export const LOCALE_KO: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: '온체인 블록/시간 잠금 규칙',
     oneLiner: '지정된 블록 높이 또는 시각 전까지 출력 지출을 프로토콜 차원에서 막는 보안 규칙입니다.',
     detail: '목표 블록 높이에 도달하면 별도 절차 없이 기존 개인키로 자동 지출 가능해집니다.',
-    example: 'Coin-Lock, PoW-Lock 및 PoL 스테이킹 배수의 핵심 기반입니다.'
+    example: 'Coin-Lock(250 KRISTA) 및 PoL 스테이킹 배수의 핵심 기반입니다.'
   }),
   utxo: Object.freeze({
     plainTitle: '지갑 속 미사용 코인 조각',

@@ -67,7 +67,7 @@ describe('17-Language KRISTA Plain-Language Glossary', () => {
     const categories = Object.keys(GLOSSARY_CATEGORY_LABELS) as GlossaryCategory[];
     const scripts = Object.keys(SIMPLE_SCRIPT_LABELS) as ScriptType[];
     assert.equal(categories.length, 7);
-    assert.equal(scripts.length, 8);
+    assert.equal(scripts.length, 10);
 
     for (const lang of GLOSSARY_LANGUAGES) {
       for (const cat of categories) {

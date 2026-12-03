@@ -1,10 +1,12 @@
 export type NetworkId = 'mainnet' | 'testnet' | 'regtest';
 
-export type AddressType = 'p2pkh' | 'p2sh' | 'p2tr';
+export type AddressType = 'p2pkh' | 'p2sh' | 'p2wpkh' | 'p2wsh' | 'p2tr';
 
 export type ScriptType =
   | 'pubkeyhash'
   | 'scripthash'
+  | 'witness_v0_keyhash'
+  | 'witness_v0_scripthash'
   | 'witness_v1_taproot'
   | 'cltv_timelock'
   | 'adam_coinlock'

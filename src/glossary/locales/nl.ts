@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_NL: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24-Uurs Vergrendelde Validatorzetel',
-    oneLiner: 'Vergrendel 250 KRISTA 24 uur lang (2.880 blokken) in uw eigen wallet om in aanmerking te komen voor een validatorzetel.',
+    oneLiner: 'Vergrendel 250 KRISTA 24 uur lang (2.880 blokken) in uw wallet voor een van de 5 Coin-Lock-zetels.',
     detail: 'Uw munten verlaten nooit uw privésleutels; een on-chain tijdslot (CLTV) voorkomt uitgaven tot de doelblokhoogte en ontgrendelt ze daarna automatisch.',
-    example: 'Vergrendel 250 KRISTA om mee te dingen naar de Coin-Lock-zetel met een gelijk deel van het comitéloon.'
+    example: 'Vergrendel 250 KRISTA om mee te dingen naar 5 Coin-Lock-zetels in het 10-zetel ADAM-comité (35%+).'
   }),
   pow_lock: Object.freeze({
-    plainTitle: 'Mining-toegang met Laag Onderpand',
-    oneLiner: 'Vergrendel 10 KRISTA en los een lichte CPU-puzzel op om deel te nemen aan de open PoW-validatorpoule.',
-    detail: 'Voorkomt Sybil-spam zonder Masternode-kapitaal te vereisen. Uw 10 KRISTA blijven onder eigen sleutels en komen vrij na 2.880 blokken.',
-    example: 'Registreer met 10 KRISTA om mee te dingen naar open PoW-zetels met gelijke beloningen.'
+    plainTitle: 'Oude PoW-Lock-toegang (Uitgefaseerd v2.3+)',
+    oneLiner: 'Historische vergrendeling van 10 KRISTA die onder KTIP-0016 is vervangen door gratis 0 KRISTA-deelname.',
+    detail: 'Alleen behouden voor het indexeren van oudere transacties; nieuwe miners gebruiken 0 KRISTA (registerminer pow) of 250 KRISTA Coin-Lock.',
+    example: 'Geen 10 KRISTA-borg meer nodig — begin direct met 0 KRISTA.'
   }),
   zerocoin_pow: Object.freeze({
     plainTitle: 'Gratis Starters-Mining (0 KRISTA)',
-    oneLiner: 'Doe mee aan mining met 0 KRISTA via een CPU-berekening voor een proefperiode van ca. 2 uur (240 blokken).',
-    detail: 'Reserveert een blijvende open instapplaats zodat nieuwe gebruikers direct hun eerste KRISTA verdienen zonder beurs of faucet.',
-    example: 'Begin met 0 KRISTA, spaar beloningen op en upgrade naar een 10 KRISTA PoW-Lock-zetel.'
+    oneLiner: 'Doe mee aan mining met 0 KRISTA via CPU-rekenkracht voor een proefperiode van ca. 2 uur (240 blokken, cap 150).',
+    detail: 'Reserveert 5 blijvende zetels in het 10-zetel ADAM-comité zodat nieuwe gebruikers direct KRISTA verdienen zonder beurs of faucet.',
+    example: 'Begin met 0 KRISTA, spaar beloningen op en stap optioneel over naar 250 KRISTA Coin-Lock.'
   }),
   pol: Object.freeze({
     plainTitle: 'Looptijd-Stakingvermenigvuldiger (tot 3x)',
@@ -38,22 +38,22 @@ export const LOCALE_NL: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: 'Een Masternode die 100.000 blokken actief is ontvangt een 1,25x-factor naast zijn MN-beloningen.'
   }),
   llmq: Object.freeze({
-    plainTitle: 'Masternode Ondertekeningsraad (Finaliteit)',
-    oneLiner: 'Een roulerende groep Masternodes ondertekent elk blok gezamenlijk met geaggregeerde BLS-handtekeningen.',
-    detail: 'Schaalt dynamisch van 5 tot 15 leden (3/5 tot 8/15 BFT-meerderheid) en deelt 10% van de netto blokbeloning.',
+    plainTitle: 'Masternode Ondertekeningsraad (2/3+1 BFT-Finaliteit)',
+    oneLiner: 'Een roulerend Masternode-quorum ondertekent elk blok met een compacte O(1) 99B BLS-handtekening.',
+    detail: 'Schaalt dynamisch van 5 tot 15 leden (4/5 tot 11/15 BFT-meerderheid) en deelt tot 35% van de netto beloning (lag-1).',
     example: 'Zodra een blok de LLMQ-handtekening draagt, kan het niet ongemerkt worden teruggedraaid.'
   }),
   adam: Object.freeze({
-    plainTitle: 'Coöperatieve Blokproductie (11+1)',
-    oneLiner: 'In plaats van een alles-of-niets-race werken 11 gekozen validators en 1 coördinator samen aan elk blok.',
-    detail: 'Alleen 11 gekozen comitézetels lossen lichte multi-algoritme-puzzels op, wat ASIC-centralisatie voorkomt en energie bespaart.',
-    example: 'Elke 30 seconden rouleert een nieuwe VRF-seed het comité en betaalt elke opgeloste zetel gelijk uit.'
+    plainTitle: 'Coöperatieve Blokproductie (KTIP-0016 5+5)',
+    oneLiner: 'Strikte rolscheiding: een 10-zetel mijnwerkerscomité (5 Coin-Lock + 5 Gratis) werkt samen met MN-coördinatoren.',
+    detail: 'Alleen de 10 geselecteerde mijnzetels lossen 17-algoritme-puzzels op terwijl Masternodes LLMQ-finaliteit en coördinatie verzorgen.',
+    example: 'Elke 30 seconden rouleert een VRF-seed het 5+5-comité en betaalt opgeloste zetels gelijk uit.'
   }),
   model_d: Object.freeze({
-    plainTitle: 'Evenwichtige Verdeling van Blokbeloningen',
-    oneLiner: 'Verdeelt de netto beloning tussen Masternode-infrastructuur (45%) en actieve validators/producenten (55%).',
-    detail: 'Na 7% Ontwikkelaarstreasury gaat 35% naar een passieve MN, 10% naar LLMQ-ondertekenaars, 15% naar de producent (12% staker + 3% coördinator bij PoS) en 40% gelijk over 11 zetels.',
-    example: 'Niet-opgeëiste zetelbeloningen gaan automatisch voor 50% naar Burn en 50% naar de Treasury.'
+    plainTitle: 'Evenwichtige Model D Verdeling (45/35/20)',
+    oneLiner: 'Verdeelt de 93% nettopoule tussen Masternodes (45%), ADAM-miners (35%+) en Producenten (20%) via KTIP-0015.',
+    detail: 'Na 7% Treasury (240-blok tijdvak): 10% passieve MN, tot 35% LLMQ (bij M < 25 schuift het M/25-overschot naar ADAM), 35%+ voor 10 zetels en 20% voor de producent (17% staker + 3% coord).',
+    example: 'Onopgeëiste zetelbeloningen gaan via KTBRN voor 50% naar Burn en 50% naar de Treasury.'
   }),
   mescal: Object.freeze({
     plainTitle: 'Declaratieve Smart Contracts zonder Gas',
@@ -95,7 +95,7 @@ export const LOCALE_NL: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'On-Chain Blok-/Tijdslot',
     oneLiner: 'Protocolregel die voorkomt dat een uitvoer vóór een gekozen blokhoogte of tijdstip wordt besteed.',
     detail: 'Zodra de ingestelde blokhoogte is bereikt, wordt het saldo automatisch weer besteedbaar met uw gewone privésleutel.',
-    example: 'Vormt de technische basis voor Coin-Lock, PoW-Lock en PoL-staking.'
+    example: 'Vormt de technische basis voor Coin-Lock (250 KRISTA) en PoL-staking.'
   }),
   utxo: Object.freeze({
     plainTitle: 'Losse Onbestede Muntstukken',

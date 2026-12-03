@@ -3,21 +3,21 @@ import type { GlossaryTermId, GlossaryTranslation } from '../../types.js';
 export const LOCALE_JA: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = Object.freeze({
   coin_lock: Object.freeze({
     plainTitle: '24時間ロック型バリデーター枠',
-    oneLiner: '自分のウォレット内で 250 KRISTA を24時間（2,880ブロック）ロックし、専用の検証委員会枠にエントリーします。',
+    oneLiner: '自分のウォレット内で 250 KRISTA を24時間（2,880ブロック）ロックし、5つの Coin-Lock 枠を競います。',
     detail: 'コインは常にあなたの秘密鍵の下にとどまり、オンチェーンの時間ロック（CLTV）により目標ブロック高まで支出を防いだ後、自動解除されます。',
-    example: '250 KRISTA をロックして Coin-Lock 委員会枠に参加し、委員会報酬の40%を均等配分で獲得します。'
+    example: '250 KRISTA をロックして10枠 ADAM 委員会の 5 Coin-Lock 枠に参加し、純報酬35%+を分け合います。'
   }),
   pow_lock: Object.freeze({
-    plainTitle: '少額担保マイニング参加枠',
-    oneLiner: '10 KRISTA をロックして軽量な CPU パズルを解くことで、オープン PoW バリデーター枠に参加できます。',
-    detail: 'マスターノード級の資本を不要にしつつ Sybil スパムを防ぎます。10 KRISTA はあなたの鍵下に残り、2,880ブロック後に自動解除されます。',
-    example: '10 KRISTA で登録すると、均等報酬のオープン PoW 枠を競うことができます。'
+    plainTitle: '旧 PoW-Lock 枠（v2.3+ で廃止）',
+    oneLiner: 'KTIP-0016 により無担保の 0 KRISTA 無料エントリーへ置き換えられた旧 10 KRISTA ロック方式です。',
+    detail: '過去ブロックの取引識別のみに残されており、新規マイナーは 0 KRISTA（registerminer pow）または 250 KRISTA Coin-Lock を使用します。',
+    example: '10 KRISTA の預託は不要です。そのまま 0 KRISTA から始められます。'
   }),
   zerocoin_pow: Object.freeze({
-    plainTitle: '残高ゼロからのスターター採掘（0 KRISTA）',
-    oneLiner: 'KRISTA 残高が 0 でも CPU 計算だけで約2時間（240ブロック）の入門枠に参加できます。',
-    detail: '取引所やフォーセットを待たずに、新規ユーザーがプロトコルから直接最初の KRISTA を獲得できる常設のオープン枠です。',
-    example: '0 KRISTA から始めて報酬を貯め、10 KRISTA の PoW-Lock 枠へステップアップできます。'
+    plainTitle: '無料スターター採掘（0 KRISTA）',
+    oneLiner: 'KRISTA 残高 0 のまま CPU 計算のみで約2時間（240ブロック・上限150人）のエントリー枠に参加できます。',
+    detail: '10枠 ADAM 委員会に5つの常設無料枠を確保し、新規ユーザーが取引所なしで報酬を得られるようにします。',
+    example: '0 KRISTA から報酬を貯め、250 KRISTA の Coin-Lock 枠へステップアップできます。'
   }),
   pol: Object.freeze({
     plainTitle: '期間ロック・ステーキング倍率（最大 3x）',
@@ -38,22 +38,22 @@ export const LOCALE_JA: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     example: '100,000ブロック連続稼働したマスターノードは、MN報酬に加えて1.25xの重み倍率を得ます。'
   }),
   llmq: Object.freeze({
-    plainTitle: 'マスターノード署名評議会（ファイナリティ）',
-    oneLiner: '輪番制のマスターノード群が集約 BLS 署名で各ブロックに共同署名し、不可逆な確定性（ファイナリティ）を保証します。',
-    detail: '稼働 MN 数に応じて5〜15名（3/5〜8/15 の BFT 過半数）で動的に構成され、純ブロック報酬の10%を分配します。',
+    plainTitle: 'マスターノード署名評議会（2/3+1 BFT確定性）',
+    oneLiner: '輪番制マスターノード評議会が O(1) 99バイトのコンパクト BLS 署名で各ブロックにファイナリティを与えます。',
+    detail: '稼働 MN 数に応じて5〜15名（4/5〜11/15 BFT 過半数）で動的構成され、1ブロック遅延で純報酬の最大35%を分配します。',
     example: 'LLMQ クォーラム署名が付いたブロックは、後から密かに巻き戻すことができません。'
   }),
   adam: Object.freeze({
-    plainTitle: '11+1 協調型ブロック生成システム',
-    oneLiner: '勝者総取りの競争ではなく、毎ブロック選ばれる11名のバリデーターと1名のコーディネーターが協力して生成します。',
-    detail: '選ばれた11枠のみが軽量マルチアルゴリズム問題を解くため、ASIC 寡占を防ぎ消費電力を大幅に抑えられます。',
-    example: '30秒ごとに新しい VRF シードで委員会が交代し、解答した各枠へ均等に報酬が支払われます。'
+    plainTitle: 'KTIP-0016 5+5 協調ブロック生成',
+    oneLiner: '役割分離により10枠マイナー委員会（5 Coin-Lock + 5 無料）と MN コーディネーターが協調します。',
+    detail: '選ばれた10採掘枠のみが17アルゴリズム問題を解き、MN は LLMQ 確定性と調整に専念します。',
+    example: '30秒ごとに VRF シードで5+5委員会が交代し、解答した各枠へ均等に支払われます。'
   }),
   model_d: Object.freeze({
-    plainTitle: '均衡型ブロック報酬配分モデル',
-    oneLiner: '純ブロック報酬をマスターノード基盤（45%）と稼働バリデーター・生成者（55%）へバランス良く配分します。',
-    detail: '7%の開発者トレジャリー控除後、純報酬の35%がパッシブMN、10%がLLMQ署名者、15%がブロック生成者（PoS時はステーカー12%+コーディネーター3%）、40%が11枠へ均等配分されます。',
-    example: '未解決や空席の枠報酬は自動的に50%プロトコルバーン＋50%開発者トレジャリーへ送られます。'
+    plainTitle: '均衡型 Model D 報酬配分（45/35/20）',
+    oneLiner: 'KTIP-0015 により純報酬93%をマスターノード（45%）・ADAM（35%+）・生成者（20%）へ配分します。',
+    detail: '7%トレジャリー（240ブロック周期）後、パッシブMN 10%、LLMQ最大35%（M<25時はM/25余剰をADAMへ）、10採掘枠35%+、生成者20%（PoSは17%+3%）。',
+    example: '空席の報酬枠は KTBRN により50%バーン＋50%トレジャリーへ送られます。'
   }),
   mescal: Object.freeze({
     plainTitle: 'ガス代不要の宣言型スマートコントラクト',
@@ -95,7 +95,7 @@ export const LOCALE_JA: Readonly<Record<GlossaryTermId, GlossaryTranslation>> = 
     plainTitle: 'ブロック高・日時ロックルール',
     oneLiner: '指定したブロック高または日時に到達するまで出力の使用をプロトコルレベルで禁止する仕組みです。',
     detail: '目標ブロック高に到達すると、特別な操作なしに通常の秘密鍵で自動的に支出可能になります。',
-    example: 'Coin-Lock、PoW-Lock、および PoL ステーキング倍率の基盤技術です。'
+    example: 'Coin-Lock (250 KRISTA) および PoL ステーキング倍率の基盤技術です。'
   }),
   utxo: Object.freeze({
     plainTitle: 'ウォレット内の未使用コイン片',
